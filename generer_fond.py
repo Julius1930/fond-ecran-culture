@@ -50,57 +50,36 @@ try:
 except Exception as e:
     print("Exception Wikipedia :", e)
 
-# 5. Télécharger une œuvre d'art libre de droit (Wikimedia Commons + Met Museum)
+# 5. Télécharger une œuvre d'art libre de droit (API officielle Art Institute of Chicago)
 img = None
-mots_cles_art = ["Claude Monet painting", "Vincent van Gogh painting", "oil on canvas Louvre", "19th century landscape painting", "Impressionism painting"]
-recherche = random.choice(mots_cles_art)
+themes_art = ["Monet", "Van Gogh", "landscape", "Impressionism", "painting", "watercolor", "Japanese print"]
+recherche_art = random.choice(themes_art)
 
 try:
-    url_commons = "".join(["https://", "commons.wikimedia.", "org", "/w/api.php"])
+    url_artic = "".join(["https://", "api.artic.", "edu", "/api/v1/artworks/search"])
     params = {
-        "action": "query",
-        "generator": "search",
-        "gsrsearch": f"filetype:bitmap {recherche}",
-        "gsrnamespace": 6,
-        "gsrlimit": 30,
-        "prop": "imageinfo",
-        "iiprop": "url",
-        "iiurlwidth": 1200,
-        "format": "json"
+        "q": recherche_art,
+        "query[term][is_public_domain]": "true",
+        "fields": "id,title,artist_title,image_id",
+        "limit": 30
     }
-    rep_art = requests.get(url_commons, params=params, headers=headers, timeout=15).json()
-    pages = list(rep_art.get("query", {}).get("pages", {}).values())
-    random.shuffle(pages)
+    rep_art = requests.get(url_artic, params=params, headers=headers, timeout=15).json()
+    oeuvres = [o for o in rep_art.get("data", []) if o.get("image_id")]
+    random.shuffle(oeuvres)
     
-    for p in pages:
-        info = p.get("imageinfo", [{}])[0]
-        img_url = info.get("thumburl") or info.get("url")
-        if img_url:
-            img_data = requests.get(img_url, headers=headers, timeout=15).content
-            img = Image.open(BytesIO(img_data))
-            print("Œuvre téléchargée avec succès :", p.get("title"))
+    for oeuvre in oeuvres:
+        image_id = oeuvre["image_id"]
+        # URL IIIF officielle haute définition (largeur 1200px)
+        img_url = "".join(["https://", "www.artic.", "edu", f"/iiif/2/{image_id}/full/1200,/0/default.jpg"])
+        res_img = requests.get(img_url, headers=headers, timeout=15)
+        if res_img.status_code == 200 and len(res_img.content) > 10000:
+            img = Image.open(BytesIO(res_img.content))
+            print(f"Œuvre téléchargée avec succès : {oeuvre.get('title')} ({oeuvre.get('artist_title')})")
             break
 except Exception as e:
-    print("Exception Wikimedia Commons :", e)
+    print("Exception Art Institute :", e)
 
-# Secours 1 : API du Met Museum (avec URL protégée)
-if img is None:
-    try:
-        base_met = "".join(["https://", "collectionapi.metmuseum.", "org", "/public/collection/v1"])
-        ids = requests.get(f"{base_met}/search?hasImages=true&isPublicDomain=true&q=painting", timeout=10).json().get("objectIDs", [])
-        if ids:
-            random.shuffle(ids)
-            for obj_id in ids[:10]:
-                obj = requests.get(f"{base_met}/objects/{obj_id}", timeout=10).json()
-                img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
-                if img_url:
-                    img = Image.open(BytesIO(requests.get(img_url, timeout=15).content))
-                    print("Œuvre Met Museum téléchargée :", obj.get("title"))
-                    break
-    except Exception as e:
-        print("Exception Met Museum :", e)
-
-# Secours 2 : Image locale
+# Image de secours locale uniquement si le serveur est hors ligne
 if img is None:
     print("ATTENTION : Bascule sur tableau.jpg local")
     img = Image.open("tableau.jpg")
