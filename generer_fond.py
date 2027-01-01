@@ -50,34 +50,38 @@ try:
 except Exception as e:
     print("Exception Wikipedia :", e)
 
-# 5. Télécharger une œuvre d'art libre de droit (API officielle Art Institute of Chicago)
+# 5. Télécharger une œuvre d'art libre de droit (Cleveland Museum of Art - Open Access sans blocage)
 img = None
-themes_art = ["Monet", "Van Gogh", "landscape", "Impressionism", "painting", "watercolor", "Japanese print"]
+themes_art = ["Monet", "Van Gogh", "landscape", "Impressionism", "painting", "watercolor", "Renoir", "Degas", "Cezanne"]
 recherche_art = random.choice(themes_art)
 
 try:
-    url_artic = "".join(["https://", "api.artic.", "edu", "/api/v1/artworks/search"])
+    url_cma = "".join(["https://", "openaccess-api.clevelandart.", "org", "/api/artworks/"])
     params = {
         "q": recherche_art,
-        "query[term][is_public_domain]": "true",
-        "fields": "id,title,artist_title,image_id",
+        "has_image": 1,
+        "cc0": 1,
         "limit": 30
     }
-    rep_art = requests.get(url_artic, params=params, headers=headers, timeout=15).json()
-    oeuvres = [o for o in rep_art.get("data", []) if o.get("image_id")]
+    rep_art = requests.get(url_cma, params=params, headers=headers, timeout=15)
+    print("Statut API Musée :", rep_art.status_code)
+    
+    oeuvres = rep_art.json().get("data", [])
     random.shuffle(oeuvres)
     
     for oeuvre in oeuvres:
-        image_id = oeuvre["image_id"]
-        # URL IIIF officielle haute définition (largeur 1200px)
-        img_url = "".join(["https://", "www.artic.", "edu", f"/iiif/2/{image_id}/full/1200,/0/default.jpg"])
-        res_img = requests.get(img_url, headers=headers, timeout=15)
-        if res_img.status_code == 200 and len(res_img.content) > 10000:
-            img = Image.open(BytesIO(res_img.content))
-            print(f"Œuvre téléchargée avec succès : {oeuvre.get('title')} ({oeuvre.get('artist_title')})")
-            break
+        img_url = oeuvre.get("images", {}).get("web", {}).get("url")
+        if img_url:
+            res_img = requests.get(img_url, headers=headers, timeout=15)
+            if res_img.status_code == 200:
+                img = Image.open(BytesIO(res_img.content))
+                artiste = oeuvre.get("creators", [{}])[0].get("description", "Artiste inconnu") if oeuvre.get("creators") else "Artiste inconnu"
+                print(f"Œuvre téléchargée avec succès : {oeuvre.get('title')} — {artiste}")
+                break
+            else:
+                print("Code refus image :", res_img.status_code)
 except Exception as e:
-    print("Exception Art Institute :", e)
+    print("Exception Musée :", e)
 
 # Image de secours locale uniquement si le serveur est hors ligne
 if img is None:
