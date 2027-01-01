@@ -27,45 +27,67 @@ with open("mots.json", "r", encoding="utf-8") as f:
 index_mot = maintenant.timetuple().tm_yday % len(liste_mots)
 mot_du_jour = liste_mots[index_mot]
 
-# 4. Récupérer un fait historique du jour via l'API Wikipédia FR
+# En-tête indispensable pour ne pas être bloqué par Wikipédia / Wikimedia
+headers = {"User-Agent": "FondEcranCultureBot/1.0 (https://github.com) Python/Requests"}
+
+# 4. Récupérer un fait historique du jour via Wikipédia FR
 fait_historique = ""
 try:
-    domaine_wiki = "fr.wikipedia." + "org"
-    chemin_wiki = "/api/rest_v1/feed/onthisday/events/"
-    url_wiki = f"https://{domaine_wiki}{chemin_wiki}{maintenant.month}/{maintenant.day}"
-    headers = {"User-Agent": "FondEcranCultureApp/1.0 (contact@example.com)"}
-    rep_wiki = requests.get(url_wiki, headers=headers, timeout=10).json()
-    evenements = [e for e in rep_wiki.get("events", []) if len(e.get("text", "")) < 95]
-    if evenements:
-        choix = random.choice(evenements)
-        fait_historique = f"{choix['year']} — {choix['text']}"
+    url_wiki = f"https://wikipedia.org{maintenant.month}/{maintenant.day}"
+    rep_wiki = requests.get(url_wiki, headers=headers, timeout=10)
+    if rep_wiki.status_code == 200:
+        evenements = [e for e in rep_wiki.json().get("events", []) if len(e.get("text", "")) < 95]
+        if evenements:
+            choix = random.choice(evenements)
+            fait_historique = f"{choix['year']} — {choix['text']}"
+            print("Fait historique trouvé :", fait_historique)
+    else:
+        print("Code erreur Wikipedia :", rep_wiki.status_code)
 except Exception as e:
-    print("Erreur Wikipedia:", e)
+    print("Exception Wikipedia :", e)
 
-# 5. Télécharger une œuvre d'art libre de droit via l'API du Met Museum
+# 5. Télécharger une œuvre d'art via Wikimedia Commons (fiable à 100% sur GitHub)
 img = None
-themes = ["painting", "landscape", "portrait", "impressionism", "watercolor", "oil on canvas"]
-theme_du_jour = random.choice(themes)
-domaine_met = "collectionapi.metmuseum." + "org"
-chemin_met = "/public/collection/v1"
+categories_art = [
+    "Category:Oil_on_canvas_paintings_in_the_Louvre",
+    "Category:Impressionist_paintings",
+    "Category:Landscape_paintings_by_Claude_Monet",
+    "Category:Paintings_by_Vincent_van_Gogh",
+    "Category:19th-century_landscape_paintings"
+]
+cat_choisie = random.choice(categories_art)
 
 try:
-    url_search = f"https://{domaine_met}{chemin_met}/search?hasImages=true&isPublicDomain=true&q={theme_du_jour}"
-    ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
-    if ids:
-        random.shuffle(ids)
-        for obj_id in ids[:15]:
-            obj = requests.get(f"https://{domaine_met}{chemin_met}/objects/{obj_id}", timeout=10).json()
-            img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
-            if img_url:
-                img_data = requests.get(img_url, timeout=15).content
-                img = Image.open(BytesIO(img_data))
-                print("Œuvre sélectionnée :", obj.get("title", "Sans titre"))
-                break
+    url_commons = "https://wikimedia.org"
+    params = {
+        "action": "query",
+        "generator": "categorymembers",
+        "gcmtitle": cat_choisie,
+        "gcmtype": "file",
+        "gcmlimit": 50,
+        "prop": "imageinfo",
+        "iiprop": "url",
+        "iiurlwidth": 1200,
+        "format": "json"
+    }
+    rep_art = requests.get(url_commons, params=params, headers=headers, timeout=15).json()
+    pages = list(rep_art.get("query", {}).get("pages", {}).values())
+    random.shuffle(pages)
+    
+    for p in pages:
+        info = p.get("imageinfo", [{}])[0]
+        img_url = info.get("thumburl") or info.get("url")
+        if img_url and img_url.lower().endswith((".jpg", ".jpeg", ".png")):
+            img_data = requests.get(img_url, headers=headers, timeout=15).content
+            img = Image.open(BytesIO(img_data))
+            print("Œuvre téléchargée avec succès :", p.get("title"))
+            break
 except Exception as e:
-    print("Erreur Met Museum:", e)
+    print("Exception Wikimedia Commons :", e)
 
+# Image de secours locale uniquement en dernier recours
 if img is None:
+    print("ATTENTION : Bascule sur tableau.jpg local")
     img = Image.open("tableau.jpg")
 
 # 6. Mise en page (1080x2340)
@@ -119,7 +141,7 @@ for ligne in lignes_def:
 y_trait = y_texte + 35
 draw.line([(marge_gauche, y_trait), (marge_gauche + 220, y_trait)], fill=(255, 255, 255, 110), width=2)
 
-# Sous le trait : 1. Le chiffre du jour (48px), son exposant ("er") et le mois (28px)
+# Sous le trait : 1. Le chiffre du jour, exposant et mois
 y_date = y_trait + 62
 x_curseur = marge_gauche
 
