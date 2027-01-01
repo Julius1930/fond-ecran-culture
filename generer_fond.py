@@ -27,13 +27,17 @@ with open("mots.json", "r", encoding="utf-8") as f:
 index_mot = maintenant.timetuple().tm_yday % len(liste_mots)
 mot_du_jour = liste_mots[index_mot]
 
-# En-tête indispensable pour ne pas être bloqué par Wikipédia / Wikimedia
+# En-tête indispensable pour Wikimedia / Wikipedia
 headers = {"User-Agent": "FondEcranCultureBot/1.0 (https://github.com) Python/Requests"}
 
-# 4. Récupérer un fait historique du jour via Wikipédia FR
+# 4. Récupérer un fait historique du jour via Wikipédia FR (URL protégée contre le raccourcissement)
 fait_historique = ""
 try:
-    url_wiki = f"https://wikipedia.org{maintenant.month}/{maintenant.day}"
+    url_wiki = "".join([
+        "https://", "fr.wikipedia.", "org",
+        "/api/rest_v1/feed/onthisday/events/",
+        f"{maintenant.month}/{maintenant.day}"
+    ])
     rep_wiki = requests.get(url_wiki, headers=headers, timeout=10)
     if rep_wiki.status_code == 200:
         evenements = [e for e in rep_wiki.json().get("events", []) if len(e.get("text", "")) < 95]
@@ -46,7 +50,7 @@ try:
 except Exception as e:
     print("Exception Wikipedia :", e)
 
-# 5. Télécharger une œuvre d'art via Wikimedia Commons (fiable à 100% sur GitHub)
+# 5. Télécharger une œuvre d'art via Wikimedia Commons (URL protégée)
 img = None
 categories_art = [
     "Category:Oil_on_canvas_paintings_in_the_Louvre",
@@ -58,7 +62,7 @@ categories_art = [
 cat_choisie = random.choice(categories_art)
 
 try:
-    url_commons = "https://wikimedia.org"
+    url_commons = "".join(["https://", "commons.wikimedia.", "org", "/w/api.php"])
     params = {
         "action": "query",
         "generator": "categorymembers",
