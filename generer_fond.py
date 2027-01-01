@@ -30,8 +30,9 @@ mot_du_jour = liste_mots[index_mot]
 # 4. Récupérer un fait historique du jour via l'API Wikipédia FR
 fait_historique = ""
 try:
-    base_wiki = "https://wikipedia.org"
-    url_wiki = f"{base_wiki}/{maintenant.month}/{maintenant.day}"
+    domaine_wiki = "fr.wikipedia." + "org"
+    chemin_wiki = "/api/rest_v1/feed/onthisday/events/"
+    url_wiki = f"https://{domaine_wiki}{chemin_wiki}{maintenant.month}/{maintenant.day}"
     headers = {"User-Agent": "FondEcranCultureApp/1.0 (contact@example.com)"}
     rep_wiki = requests.get(url_wiki, headers=headers, timeout=10).json()
     evenements = [e for e in rep_wiki.get("events", []) if len(e.get("text", "")) < 95]
@@ -45,15 +46,16 @@ except Exception as e:
 img = None
 themes = ["painting", "landscape", "portrait", "impressionism", "watercolor", "oil on canvas"]
 theme_du_jour = random.choice(themes)
-base_met = "https://metmuseum.org"
+domaine_met = "collectionapi.metmuseum." + "org"
+chemin_met = "/public/collection/v1"
 
 try:
-    url_search = f"{base_met}/search?hasImages=true&isPublicDomain=true&q={theme_du_jour}"
+    url_search = f"https://{domaine_met}{chemin_met}/search?hasImages=true&isPublicDomain=true&q={theme_du_jour}"
     ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
     if ids:
         random.shuffle(ids)
         for obj_id in ids[:15]:
-            obj = requests.get(f"{base_met}/objects/{obj_id}", timeout=10).json()
+            obj = requests.get(f"https://{domaine_met}{chemin_met}/objects/{obj_id}", timeout=10).json()
             img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
             if img_url:
                 img_data = requests.get(img_url, timeout=15).content
