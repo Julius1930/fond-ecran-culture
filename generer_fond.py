@@ -16,7 +16,7 @@ jour_chiffre = str(maintenant.day)
 exposant_jour = "er" if maintenant.day == 1 else ""
 mois_str = mois_fr[maintenant.month]
 
-# 2. Charger l'anniversaire du jour (s'il existe)
+# 2. Charger l'anniversaire du jour
 with open("anniversaires.json", "r", encoding="utf-8") as f:
     annivs = json.load(f)
 anniversaire = annivs.get(cle_anniv, "")
@@ -30,7 +30,8 @@ mot_du_jour = liste_mots[index_mot]
 # 4. Récupérer un fait historique du jour via l'API Wikipédia FR
 fait_historique = ""
 try:
-    url_wiki = f"https://wikipedia.org{maintenant.month}/{maintenant.day}"
+    base_wiki = "https://wikipedia.org"
+    url_wiki = f"{base_wiki}/{maintenant.month}/{maintenant.day}"
     headers = {"User-Agent": "FondEcranCultureApp/1.0 (contact@example.com)"}
     rep_wiki = requests.get(url_wiki, headers=headers, timeout=10).json()
     evenements = [e for e in rep_wiki.get("events", []) if len(e.get("text", "")) < 95]
@@ -40,18 +41,19 @@ try:
 except Exception as e:
     print("Erreur Wikipedia:", e)
 
-# 5. Télécharger une œuvre d'art libre de droit via l'API complète du Met Museum
+# 5. Télécharger une œuvre d'art libre de droit via l'API du Met Museum
 img = None
 themes = ["painting", "landscape", "portrait", "impressionism", "watercolor", "oil on canvas"]
 theme_du_jour = random.choice(themes)
+base_met = "https://metmuseum.org"
 
 try:
-    url_search = f"https://metmuseum.org{theme_du_jour}"
+    url_search = f"{base_met}/search?hasImages=true&isPublicDomain=true&q={theme_du_jour}"
     ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
     if ids:
         random.shuffle(ids)
         for obj_id in ids[:15]:
-            obj = requests.get(f"https://metmuseum.org{obj_id}", timeout=10).json()
+            obj = requests.get(f"{base_met}/objects/{obj_id}", timeout=10).json()
             img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
             if img_url:
                 img_data = requests.get(img_url, timeout=15).content
@@ -61,7 +63,6 @@ try:
 except Exception as e:
     print("Erreur Met Museum:", e)
 
-# Image de secours uniquement si le serveur du musée est indisponible
 if img is None:
     img = Image.open("tableau.jpg")
 
