@@ -27,10 +27,10 @@ with open("mots.json", "r", encoding="utf-8") as f:
 index_mot = maintenant.timetuple().tm_yday % len(liste_mots)
 mot_du_jour = liste_mots[index_mot]
 
-# En-tête indispensable pour Wikimedia / Wikipedia
+# En-tête pour les requêtes web
 headers = {"User-Agent": "FondEcranCultureBot/1.0 (https://github.com) Python/Requests"}
 
-# 4. Récupérer un fait historique du jour via Wikipédia FR (URL protégée contre le raccourcissement)
+# 4. Récupérer un fait historique du jour via Wikipédia FR (URL protégée)
 fait_historique = ""
 try:
     url_wiki = "".join([
@@ -45,12 +45,10 @@ try:
             choix = random.choice(evenements)
             fait_historique = f"{choix['year']} — {choix['text']}"
             print("Fait historique trouvé :", fait_historique)
-    else:
-        print("Code erreur Wikipedia :", rep_wiki.status_code)
 except Exception as e:
     print("Exception Wikipedia :", e)
 
-# 5. Télécharger une œuvre d'art libre de droit (Cleveland Museum of Art - Open Access sans blocage)
+# 5. Télécharger une œuvre d'art en Haute Définition (Cleveland Museum of Art)
 img = None
 themes_art = ["Monet", "Van Gogh", "landscape", "Impressionism", "painting", "watercolor", "Renoir", "Degas", "Cezanne"]
 recherche_art = random.choice(themes_art)
@@ -64,107 +62,105 @@ try:
         "limit": 30
     }
     rep_art = requests.get(url_cma, params=params, headers=headers, timeout=15)
-    print("Statut API Musée :", rep_art.status_code)
-    
     oeuvres = rep_art.json().get("data", [])
     random.shuffle(oeuvres)
     
     for oeuvre in oeuvres:
-        img_url = oeuvre.get("images", {}).get("web", {}).get("url")
+        # Privilégie la version haute résolution ('print') puis 'web' en secours
+        img_url = oeuvre.get("images", {}).get("print", {}).get("url") or oeuvre.get("images", {}).get("web", {}).get("url")
         if img_url:
-            res_img = requests.get(img_url, headers=headers, timeout=15)
+            res_img = requests.get(img_url, headers=headers, timeout=20)
             if res_img.status_code == 200:
                 img = Image.open(BytesIO(res_img.content))
                 artiste = oeuvre.get("creators", [{}])[0].get("description", "Artiste inconnu") if oeuvre.get("creators") else "Artiste inconnu"
-                print(f"Œuvre téléchargée avec succès : {oeuvre.get('title')} — {artiste}")
+                print(f"Œuvre HD téléchargée : {oeuvre.get('title')} — {artiste}")
                 break
-            else:
-                print("Code refus image :", res_img.status_code)
 except Exception as e:
     print("Exception Musée :", e)
 
-# Image de secours locale uniquement si le serveur est hors ligne
 if img is None:
     print("ATTENTION : Bascule sur tableau.jpg local")
     img = Image.open("tableau.jpg")
 
-
-# 6. Mise en page (1080x2340)
+# 6. Mise en page Très Haute Définition (1440 x 3120)
+LARGEUR, HAUTEUR = 1440, 3120
 img = ImageOps.exif_transpose(img).convert("RGBA")
-img = ImageOps.fit(img, (1080, 2340), method=Image.Resampling.LANCZOS)
+img = ImageOps.fit(img, (LARGEUR, HAUTEUR), method=Image.Resampling.LANCZOS)
 
 degrade = Image.new("RGBA", img.size, (0, 0, 0, 0))
 draw_deg = ImageDraw.Draw(degrade)
-for y in range(1100, 2340):
-    alpha = int(210 * ((y - 1100) / (2340 - 1100)) ** 1.3)
-    draw_deg.line([(0, y), (1080, y)], fill=(0, 0, 0, alpha))
+debut_deg = 1460
+for y in range(debut_deg, HAUTEUR):
+    alpha = int(210 * ((y - debut_deg) / (HAUTEUR - debut_deg)) ** 1.3)
+    draw_deg.line([(0, y), (LARGEUR, y)], fill=(0, 0, 0, alpha))
 img = Image.alpha_composite(img, degrade)
 
-# Polices
-police_mot = ImageFont.truetype("police_gras.ttf", 82)
-police_typo = ImageFont.truetype("police_italique.ttf", 44)
-police_def = ImageFont.truetype("police_normale.ttf", 40)
-police_jour = ImageFont.truetype("police_italique.ttf", 48)
-police_exposant = ImageFont.truetype("police_italique.ttf", 22)
-police_mois = ImageFont.truetype("police_italique.ttf", 28)
-police_info = ImageFont.truetype("police_normale.ttf", 30)
+# Polices proportionnelles à la résolution 1440x3120
+police_mot = ImageFont.truetype("police_gras.ttf", 110)
+police_typo = ImageFont.truetype("police_italique.ttf", 58)
+police_def = ImageFont.truetype("police_normale.ttf", 54)
+police_jour = ImageFont.truetype("police_italique.ttf", 64)
+police_exposant = ImageFont.truetype("police_italique.ttf", 30)
+police_mois = ImageFont.truetype("police_italique.ttf", 38)
+police_info = ImageFont.truetype("police_normale.ttf", 40)
 
 def dessiner_mot_ombre(base_img, position, texte, font):
     calque_ombre = Image.new("RGBA", base_img.size, (0, 0, 0, 0))
     draw_ombre = ImageDraw.Draw(calque_ombre)
-    draw_ombre.text((position[0] + 4, position[1] + 4), texte, font=font, fill=(0, 0, 0, 170), anchor="ls")
-    calque_ombre = calque_ombre.filter(ImageFilter.GaussianBlur(radius=4))
+    draw_ombre.text((position[0] + 5, position[1] + 5), texte, font=font, fill=(0, 0, 0, 175), anchor="ls")
+    calque_ombre = calque_ombre.filter(ImageFilter.GaussianBlur(radius=5))
     resultat = Image.alpha_composite(base_img, calque_ombre)
     draw_net = ImageDraw.Draw(resultat)
     draw_net.text(position, texte, font=font, fill=(255, 255, 255, 255), anchor="ls")
     return resultat
 
-marge_gauche = 90
-y_mot = 1520
+marge_gauche = 120
+y_mot = 2025
 
 # Mot + typologie
 img = dessiner_mot_ombre(img, (marge_gauche, y_mot), mot_du_jour["mot"], police_mot)
 draw = ImageDraw.Draw(img)
 
 largeur_mot = draw.textlength(mot_du_jour["mot"], font=police_mot)
-draw.text((marge_gauche + largeur_mot + 22, y_mot), mot_du_jour["typo"], font=police_typo, fill=(200, 200, 200, 220), anchor="ls")
+draw.text((marge_gauche + largeur_mot + 28, y_mot), mot_du_jour["typo"], font=police_typo, fill=(200, 200, 200, 220), anchor="ls")
 
 # Définition
 lignes_def = textwrap.wrap(mot_du_jour["def"], width=40)
-y_texte = y_mot + 55
+y_texte = y_mot + 74
 for ligne in lignes_def:
     draw.text((marge_gauche, y_texte), ligne, font=police_def, fill=(235, 235, 235, 245))
-    y_texte += 52
+    y_texte += 70
 
 # Trait de séparation discret
-y_trait = y_texte + 35
-draw.line([(marge_gauche, y_trait), (marge_gauche + 220, y_trait)], fill=(255, 255, 255, 110), width=2)
+y_trait = y_texte + 46
+draw.line([(marge_gauche, y_trait), (marge_gauche + 290, y_trait)], fill=(255, 255, 255, 110), width=3)
 
-# Sous le trait : 1. Le chiffre du jour, exposant et mois
-y_date = y_trait + 62
+# Sous le trait : 1. Le chiffre du jour, exposant ("er") et mois
+y_date = y_trait + 82
 x_curseur = marge_gauche
 
 draw.text((x_curseur, y_date), jour_chiffre, font=police_jour, fill=(225, 225, 225, 240), anchor="ls")
 x_curseur += draw.textlength(jour_chiffre, font=police_jour)
 
 if exposant_jour:
-    draw.text((x_curseur + 2, y_date - 18), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
-    x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 4
+    draw.text((x_curseur + 3, y_date - 24), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
+    x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 6
 
-draw.text((x_curseur + 10, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
+draw.text((x_curseur + 14, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
 
 # 2. Le fait historique (Wikipédia)
-y_info = y_date + 40
+y_info = y_date + 54
 if fait_historique:
     lignes_fait = textwrap.wrap(fait_historique, width=52)
     for ligne in lignes_fait:
         draw.text((marge_gauche, y_info), ligne, font=police_info, fill=(210, 210, 210, 235))
-        y_info += 38
-    y_info += 8
+        y_info += 50
+    y_info += 10
 
 # 3. L'anniversaire
 if anniversaire:
     draw.text((marge_gauche, y_info), f"•  Anniversaire : {anniversaire}", font=police_info, fill=(235, 235, 235, 245))
 
-img.convert("RGB").save("fond_du_jour.jpg", quality=95)
-print("Fond d'écran quotidien généré avec succès !")
+# Sauvegarde qualité maximale sans sous-échantillonnage des couleurs (netteté parfaite sur le texte)
+img.convert("RGB").save("fond_du_jour.jpg", quality=100, subsampling=0)
+print("Fond d'écran HD quotidien généré avec succès !")
