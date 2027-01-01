@@ -31,31 +31,37 @@ mot_du_jour = liste_mots[index_mot]
 fait_historique = ""
 try:
     url_wiki = f"https://wikipedia.org{maintenant.month}/{maintenant.day}"
-    headers = {"User-Agent": "FondEcranCultureApp/1.0"}
+    headers = {"User-Agent": "FondEcranCultureApp/1.0 (contact@example.com)"}
     rep_wiki = requests.get(url_wiki, headers=headers, timeout=10).json()
     evenements = [e for e in rep_wiki.get("events", []) if len(e.get("text", "")) < 95]
     if evenements:
         choix = random.choice(evenements)
         fait_historique = f"{choix['year']} — {choix['text']}"
-except Exception:
-    pass
+except Exception as e:
+    print("Erreur Wikipedia:", e)
 
-# 5. Télécharger une peinture libre de droit via l'API du Met Museum
+# 5. Télécharger une œuvre d'art libre de droit via l'API complète du Met Museum
 img = None
-try:
-    url_search = "https://metmuseum.org"
-    ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
-    random.shuffle(ids)
-    for obj_id in ids[:10]:
-        obj = requests.get(f"https://metmuseum.org{obj_id}", timeout=10).json()
-        img_url = obj.get("primaryImage")
-        if img_url:
-            img_data = requests.get(img_url, timeout=15).content
-            img = Image.open(BytesIO(img_data))
-            break
-except Exception:
-    pass
+themes = ["painting", "landscape", "portrait", "impressionism", "watercolor", "oil on canvas"]
+theme_du_jour = random.choice(themes)
 
+try:
+    url_search = f"https://metmuseum.org{theme_du_jour}"
+    ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
+    if ids:
+        random.shuffle(ids)
+        for obj_id in ids[:15]:
+            obj = requests.get(f"https://metmuseum.org{obj_id}", timeout=10).json()
+            img_url = obj.get("primaryImageSmall") or obj.get("primaryImage")
+            if img_url:
+                img_data = requests.get(img_url, timeout=15).content
+                img = Image.open(BytesIO(img_data))
+                print("Œuvre sélectionnée :", obj.get("title", "Sans titre"))
+                break
+except Exception as e:
+    print("Erreur Met Museum:", e)
+
+# Image de secours uniquement si le serveur du musée est indisponible
 if img is None:
     img = Image.open("tableau.jpg")
 
@@ -74,9 +80,9 @@ img = Image.alpha_composite(img, degrade)
 police_mot = ImageFont.truetype("police_gras.ttf", 82)
 police_typo = ImageFont.truetype("police_italique.ttf", 44)
 police_def = ImageFont.truetype("police_normale.ttf", 40)
-police_jour = ImageFont.truetype("police_italique.ttf", 48)      # Chiffre du jour plus grand
-police_exposant = ImageFont.truetype("police_italique.ttf", 22)  # "er" fin et discret
-police_mois = ImageFont.truetype("police_italique.ttf", 28)      # Mois sobre
+police_jour = ImageFont.truetype("police_italique.ttf", 48)
+police_exposant = ImageFont.truetype("police_italique.ttf", 22)
+police_mois = ImageFont.truetype("police_italique.ttf", 28)
 police_info = ImageFont.truetype("police_normale.ttf", 30)
 
 def dessiner_mot_ombre(base_img, position, texte, font):
@@ -110,7 +116,7 @@ for ligne in lignes_def:
 y_trait = y_texte + 35
 draw.line([(marge_gauche, y_trait), (marge_gauche + 220, y_trait)], fill=(255, 255, 255, 110), width=2)
 
-# Sous le trait : 1. Le chiffre du jour (48px), son exposant éventuel ("er") et le mois (28px)
+# Sous le trait : 1. Le chiffre du jour (48px), son exposant ("er") et le mois (28px)
 y_date = y_trait + 62
 x_curseur = marge_gauche
 
@@ -118,13 +124,12 @@ draw.text((x_curseur, y_date), jour_chiffre, font=police_jour, fill=(225, 225, 2
 x_curseur += draw.textlength(jour_chiffre, font=police_jour)
 
 if exposant_jour:
-    # Remonte le "er" de 18px pour le placer en exposant (ou mets y_date pour un indice en bas)
     draw.text((x_curseur + 2, y_date - 18), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
     x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 4
 
 draw.text((x_curseur + 10, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
 
-# 2. Le fait historique (s'il a été trouvé)
+# 2. Le fait historique (Wikipédia)
 y_info = y_date + 40
 if fait_historique:
     lignes_fait = textwrap.wrap(fait_historique, width=52)
@@ -133,7 +138,7 @@ if fait_historique:
         y_info += 38
     y_info += 8
 
-# 3. L'anniversaire (uniquement s'il existe dans le fichier JSON)
+# 3. L'anniversaire
 if anniversaire:
     draw.text((marge_gauche, y_info), f"•  Anniversaire : {anniversaire}", font=police_info, fill=(235, 235, 235, 245))
 
