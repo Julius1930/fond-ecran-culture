@@ -1,0 +1,1828 @@
+[
+  {
+    "mot": "Sérendipité",
+    "typo": "(n.f.)",
+    "def": "Fait de réaliser une découverte inattendue et heureuse par hasard et sagacité."
+  },
+  {
+    "mot": "Ineffable",
+    "typo": "(adj.)",
+    "def": "Qui ne peut être exprimé par des paroles en raison de son intensité ou de sa beauté."
+  },
+  {
+    "mot": "Abnégation",
+    "typo": "(n.f.)",
+    "def": "Sacrifice volontaire de soi-même et de son intérêt personnel pour une cause ou autrui."
+  },
+  {
+    "mot": "Épiphanie",
+    "typo": "(n.f.)",
+    "def": "Compréhension soudaine et lumineuse de la nature profonde d'une chose."
+  },
+  {
+    "mot": "Ataraxie",
+    "typo": "(n.f.)",
+    "def": "Tranquillité absolue de l'âme, obtenue par la maîtrise des passions et des craintes."
+  },
+  {
+    "mot": "Pusillanime",
+    "typo": "(adj.)",
+    "def": "Qui manque d'audace, de courage et craint le risque ou les responsabilités."
+  },
+  {
+    "mot": "Atermoiement",
+    "typo": "(n.m.)",
+    "def": "Hésitation à agir, action de remettre sans cesse une décision à plus tard."
+  },
+  {
+    "mot": "Obvie",
+    "typo": "(adj.)",
+    "def": "Qui se présente naturellement à l'esprit, qui est évident et sans ambiguïté."
+  },
+  {
+    "mot": "Sycophante",
+    "typo": "(n.m.)",
+    "def": "Délateur, dénonciateur professionnel ou flatteur hypocrite cherchant à nuire."
+  },
+  {
+    "mot": "Melliflu",
+    "typo": "(adj.)",
+    "def": "Qui a la douceur du miel ; se dit d'un ton ou de paroles d'une douceur affectée."
+  },
+  {
+    "mot": "Inexorable",
+    "typo": "(adj.)",
+    "def": "Qui ne peut être fléchi par des prières, implacable et inévitable."
+  },
+  {
+    "mot": "Prolixe",
+    "typo": "(adj.)",
+    "def": "Qui s'exprime avec trop de mots, trop long et diffus dans ses discours ou écrits."
+  },
+  {
+    "mot": "Évanescent",
+    "typo": "(adj.)",
+    "def": "Qui s'efface, disparaît progressivement et laisse à peine une trace."
+  },
+  {
+    "mot": "Ubiquité",
+    "typo": "(n.f.)",
+    "def": "Capacité à être présent en plusieurs lieux à la fois."
+  },
+  {
+    "mot": "Magnanime",
+    "typo": "(adj.)",
+    "def": "Qui fait preuve de grandeur d'âme, de clémence et de générosité envers autrui."
+  },
+  {
+    "mot": "Péremptoire",
+    "typo": "(adj.)",
+    "def": "Contre lequel il n'y a rien à répliquer ; tranchant et catégorique."
+  },
+  {
+    "mot": "Nonobstant",
+    "typo": "(prép.)",
+    "def": "Sans avoir égard à, malgré un obstacle ou une objection."
+  },
+  {
+    "mot": "Dithyrambique",
+    "typo": "(adj.)",
+    "def": "Qui loue avec excès, extrêmement élogieux et enthousiaste."
+  },
+  {
+    "mot": "Idiosyncrasie",
+    "typo": "(n.f.)",
+    "def": "Manière d'être et de réagir propre à chaque individu face à son environnement."
+  },
+  {
+    "mot": "Quintessence",
+    "typo": "(n.f.)",
+    "def": "Ce qu'il y a de plus pur, de plus subtil et d'essentiel dans une chose ou une idée."
+  },
+  {
+    "mot": "Acrimonie",
+    "typo": "(n.f.)",
+    "def": "Aigreur de caractère ou de ton mêlée d'amertume et de méchanceté."
+  },
+  {
+    "mot": "Sempiternel",
+    "typo": "(adj.)",
+    "def": "Qui dure toujours, qui se répète sans fin de manière lassante."
+  },
+  {
+    "mot": "Velléité",
+    "typo": "(n.f.)",
+    "def": "Intention faible et hésitante qui ne se traduit pas par un passage à l'acte."
+  },
+  {
+    "mot": "Subreptice",
+    "typo": "(adj.)",
+    "def": "Qui se fait en cachette, furtivement et de manière illicite ou discrète."
+  },
+  {
+    "mot": "Immarcescible",
+    "typo": "(adj.)",
+    "def": "Qui ne peut pas se flétrir, se faner ou s'altérer avec le temps."
+  },
+  {
+    "mot": "À brûle-pourpoint",
+    "typo": "(loc. adv.)",
+    "def": "Brusquement, directement et sans ménagement lors d'une conversation."
+  },
+  {
+    "mot": "Battre en brèche",
+    "typo": "(loc. verb.)",
+    "def": "Attaquer vivement une idée, une théorie ou une personne pour la faire céder."
+  },
+  {
+    "mot": "De guerre lasse",
+    "typo": "(loc. adv.)",
+    "def": "Par fatigue, après avoir longtemps résisté ou insisté sans succès."
+  },
+  {
+    "mot": "Faire florès",
+    "typo": "(loc. verb.)",
+    "def": "Connaître un grand succès, briller et susciter l'admiration générale."
+  },
+  {
+    "mot": "Ménager la chèvre et le chou",
+    "typo": "(loc. verb.)",
+    "def": "Agir avec prudence pour satisfaire deux parties aux intérêts opposés."
+  },
+  {
+    "mot": "Monter sur ses grands chevaux",
+    "typo": "(loc. verb.)",
+    "def": "S'emporter brusquement et prendre un ton hautain ou irrité."
+  },
+  {
+    "mot": "Prendre fait et cause",
+    "typo": "(loc. verb.)",
+    "def": "S'engager résolument pour défendre une personne ou une idée."
+  },
+  {
+    "mot": "Sans coup férir",
+    "typo": "(loc. adv.)",
+    "def": "Sans livrer combat, sans rencontrer la moindre résistance ou difficulté."
+  },
+  {
+    "mot": "Tirer son épingle du jeu",
+    "typo": "(loc. verb.)",
+    "def": "Se dégager habilement d'une situation délicate ou périlleuse."
+  },
+  {
+    "mot": "Avoir maille à partir",
+    "typo": "(loc. verb.)",
+    "def": "Avoir un différend, une querelle ou un conflit à régler avec quelqu'un."
+  },
+  {
+    "mot": "En catimini",
+    "typo": "(loc. adv.)",
+    "def": "En cachette, discrètement, à l'insu de tout le monde."
+  },
+  {
+    "mot": "Mettre en exergue",
+    "typo": "(loc. verb.)",
+    "def": "Mettre en évidence, souligner l'importance d'un fait ou d'une idée."
+  },
+  {
+    "mot": "À l'envi",
+    "typo": "(loc. adv.)",
+    "def": "À qui mieux mieux, en rivalisant d'ardeur ou de talent avec les autres."
+  },
+  {
+    "mot": "Crier haro sur",
+    "typo": "(loc. verb.)",
+    "def": "Désigner quelqu'un ou quelque chose à l'indignation et à la réprobation générale."
+  },
+  {
+    "mot": "Damner son âme",
+    "typo": "(loc. verb.)",
+    "def": "Être prêt à commettre les pires excès pour obtenir ce que l'on désire."
+  },
+  {
+    "mot": "Alacrité",
+    "typo": "(n.f.)",
+    "def": "Gaieté vive, entrain joyeux et disposition d'esprit pleine de vivacité."
+  },
+  {
+    "mot": "Anachorète",
+    "typo": "(n.m.)",
+    "def": "Personne qui vit seule, retirée du monde et de la société."
+  },
+  {
+    "mot": "Apathie",
+    "typo": "(n.f.)",
+    "def": "Incapacité d'être ému ou de réagir ; manque d'énergie et d'intérêt."
+  },
+  {
+    "mot": "Apocryphe",
+    "typo": "(adj.)",
+    "def": "Dont l'authenticité n'est pas établie, qui est suspect ou attribué à tort."
+  },
+  {
+    "mot": "Aporie",
+    "typo": "(n.f.)",
+    "def": "Difficulté logique insoluble, impasse dans un raisonnement."
+  },
+  {
+    "mot": "Ascèse",
+    "typo": "(n.f.)",
+    "def": "Discipline de vie austère visant au perfectionnement moral ou spirituel."
+  },
+  {
+    "mot": "Atrabilaire",
+    "typo": "(adj.)",
+    "def": "D'humeur sombre, chagrine, irritable et portée à la mélancolie."
+  },
+  {
+    "mot": "Belligérant",
+    "typo": "(adj.)",
+    "def": "Qui est en guerre, ou qui adopte une attitude agressive et combative."
+  },
+  {
+    "mot": "Bienveillance",
+    "typo": "(n.f.)",
+    "def": "Disposition favorable et indulgente envers autrui."
+  },
+  {
+    "mot": "Cacophonie",
+    "typo": "(n.f.)",
+    "def": "Mélange discordant de sons désagréables, ou désordre dans un groupe."
+  },
+  {
+    "mot": "Candeur",
+    "typo": "(n.f.)",
+    "def": "Pureté d'âme, innocence, franchise naïve et sans artifice."
+  },
+  {
+    "mot": "Captieux",
+    "typo": "(adj.)",
+    "def": "Qui cherche à tromper ou à séduire par de fausses apparences."
+  },
+  {
+    "mot": "Catharsis",
+    "typo": "(n.f.)",
+    "def": "Purification et libération des émotions par le biais de l'art ou de la parole."
+  },
+  {
+    "mot": "Circonspect",
+    "typo": "(adj.)",
+    "def": "Qui agit avec prudence, réserve et réflexion avant de parler ou d'agir."
+  },
+  {
+    "mot": "Clémence",
+    "typo": "(n.f.)",
+    "def": "Disposition à pardonner, à épargner ou à adoucir un châtiment."
+  },
+  {
+    "mot": "Coercition",
+    "typo": "(n.f.)",
+    "def": "Contrainte exercée sur quelqu'un pour le forcer à agir contre sa volonté."
+  },
+  {
+    "mot": "Comminatoire",
+    "typo": "(adj.)",
+    "def": "Qui contient une menace destinée à intimider ou à contraindre."
+  },
+  {
+    "mot": "Conciliabule",
+    "typo": "(n.m.)",
+    "def": "Conversation secrète entre plusieurs personnes qui complotent ou discutent à part."
+  },
+  {
+    "mot": "Concupiscence",
+    "typo": "(n.f.)",
+    "def": "Désir ardent des biens terrestres et des plaisirs matériels ou sensuels."
+  },
+  {
+    "mot": "Contingent",
+    "typo": "(adj.)",
+    "def": "Qui peut arriver ou ne pas arriver, qui dépend des circonstances."
+  },
+  {
+    "mot": "Coruscant",
+    "typo": "(adj.)",
+    "def": "Qui brille d'un vif éclat, étincelant, ou d'un style trop recherché."
+  },
+  {
+    "mot": "Crépusculaire",
+    "typo": "(adj.)",
+    "def": "Qui appartient au crépuscule ; qui annonce le déclin ou la fin d'une époque."
+  },
+  {
+    "mot": "Cupidité",
+    "typo": "(n.f.)",
+    "def": "Désir immodéré et avide de richesse, d'argent ou de biens matériels."
+  },
+  {
+    "mot": "Débonnaire",
+    "typo": "(adj.)",
+    "def": "Qui fait preuve d'une grande bonté, de douceur et parfois d'un excès d'indulgence."
+  },
+  {
+    "mot": "Déférence",
+    "typo": "(n.f.)",
+    "def": "Respect profond et considération que l'on témoigne à quelqu'un."
+  },
+  {
+    "mot": "Délétère",
+    "typo": "(adj.)",
+    "def": "Qui met la santé en danger ; qui a une influence nuisible et corruptrice."
+  },
+  {
+    "mot": "Désuétude",
+    "typo": "(n.f.)",
+    "def": "État de ce qui n'est plus en usage, qui est abandonné avec le temps."
+  },
+  {
+    "mot": "Diaphane",
+    "typo": "(adj.)",
+    "def": "Qui laisse passer la lumière sans être tout à fait transparent, translucide."
+  },
+  {
+    "mot": "Diatribe",
+    "typo": "(n.f.)",
+    "def": "Critique amère, violente et injurieuse contre une personne ou une œuvre."
+  },
+  {
+    "mot": "Dilatoire",
+    "typo": "(adj.)",
+    "def": "Qui cherche à gagner du temps, à retarder une échéance ou une décision."
+  },
+  {
+    "mot": "Dilettante",
+    "typo": "(n.m.)",
+    "def": "Personne qui s'adonne à une activité en amateur, pour son seul plaisir."
+  },
+  {
+    "mot": "Dispendieux",
+    "typo": "(adj.)",
+    "def": "Qui exige de grandes dépenses, très coûteux et onéreux."
+  },
+  {
+    "mot": "Dogmatique",
+    "typo": "(adj.)",
+    "def": "Qui affirme ses opinions comme des vérités absolues, sans admettre la critique."
+  },
+  {
+    "mot": "Édulcorer",
+    "typo": "(v.)",
+    "def": "Adoucir ce qui est amer ; atténuer la force ou la crudité d'une idée."
+  },
+  {
+    "mot": "Effronterie",
+    "typo": "(n.f.)",
+    "def": "Audace excessive, manque total de pudeur, de gêne ou de respect."
+  },
+  {
+    "mot": "Égide",
+    "typo": "(n.f.)",
+    "def": "Protection, appui ou direction morale sous lesquels on agit."
+  },
+  {
+    "mot": "Éloquence",
+    "typo": "(n.f.)",
+    "def": "Art de bien parler, de convaincre et d'émouvoir par la parole."
+  },
+  {
+    "mot": "Emphatique",
+    "typo": "(adj.)",
+    "def": "Qui manque de naturel, qui emploie un ton pompeux et exagéré."
+  },
+  {
+    "mot": "Endémique",
+    "typo": "(adj.)",
+    "def": "Qui est propre à une région ou qui persiste de façon permanente."
+  },
+  {
+    "mot": "Enjoué",
+    "typo": "(adj.)",
+    "def": "Qui a de la gaieté, de la bonne humeur et un entrain communicatif."
+  },
+  {
+    "mot": "Équanimité",
+    "typo": "(n.f.)",
+    "def": "Égalité d'âme, sérénité constante face aux succès comme aux épreuves."
+  },
+  {
+    "mot": "Érudit",
+    "typo": "(adj.)",
+    "def": "Qui possède un savoir très étendu et approfondi dans un ou plusieurs domaines."
+  },
+  {
+    "mot": "Ésotérique",
+    "typo": "(adj.)",
+    "def": "Qui est réservé aux seuls initiés, difficile à comprendre pour le grand public."
+  },
+  {
+    "mot": "Euphémisme",
+    "typo": "(n.m.)",
+    "def": "Expression adoucie utilisée pour atténuer une réalité brutale ou déplaisante."
+  },
+  {
+    "mot": "Exacerber",
+    "typo": "(v.)",
+    "def": "Rendre plus vif, plus aigu ou plus violent un sentiment ou une crise."
+  },
+  {
+    "mot": "Exégèse",
+    "typo": "(n.f.)",
+    "def": "Interprétation approfondie et critique d'un texte littéraire, juridique ou sacré."
+  },
+  {
+    "mot": "Facétieux",
+    "typo": "(adj.)",
+    "def": "Qui aime plaisanter, faire des farces et amuser par son esprit."
+  },
+  {
+    "mot": "Fallacieux",
+    "typo": "(adj.)",
+    "def": "Qui cherche à tromper, qui repose sur un raisonnement faux mais séduisant."
+  },
+  {
+    "mot": "Faste",
+    "typo": "(n.m.)",
+    "def": "Déploiement de luxe, de magnificence et de pompe."
+  },
+  {
+    "mot": "Félonie",
+    "typo": "(n.f.)",
+    "def": "Trahison grave envers quelqu'un à qui l'on devait fidélité et loyauté."
+  },
+  {
+    "mot": "Flagornerie",
+    "typo": "(n.f.)",
+    "def": "Flatterie basse, intéressée et servile."
+  },
+  {
+    "mot": "Flegme",
+    "typo": "(n.m.)",
+    "def": "Calme imperturbable, sang-froid naturel face aux situations critiques."
+  },
+  {
+    "mot": "Frugal",
+    "typo": "(adj.)",
+    "def": "Qui se contente de peu, simple et sobre dans sa nourriture ou son mode de vie."
+  },
+  {
+    "mot": "Furtif",
+    "typo": "(adj.)",
+    "def": "Qui se fait à la dérobée, rapidement et discrètement pour ne pas être vu."
+  },
+  {
+    "mot": "Garrulité",
+    "typo": "(n.f.)",
+    "def": "Bavardage incessant et intarissable sur des sujets futiles."
+  },
+  {
+    "mot": "Grandiloquent",
+    "typo": "(adj.)",
+    "def": "Qui utilise de grands mots et un style pompeux pour exprimer des idées banales."
+  },
+  {
+    "mot": "Grégaire",
+    "typo": "(adj.)",
+    "def": "Qui vit en groupe et a tendance à suivre instinctivement les mouvements de foule."
+  },
+  {
+    "mot": "Hégémonie",
+    "typo": "(n.f.)",
+    "def": "Domination suprême exercée par un État, une classe ou une idée."
+  },
+  {
+    "mot": "Hétéroclite",
+    "typo": "(adj.)",
+    "def": "Composé d'éléments disparates, variés et sans harmonie apparente."
+  },
+  {
+    "mot": "Iconoclaste",
+    "typo": "(adj.)",
+    "def": "Qui s'attaque aux traditions établies, aux idées reçues et aux symboles respectés."
+  },
+  {
+    "mot": "Ignominie",
+    "typo": "(n.f.)",
+    "def": "Déshonneur extrême, bassesse morale qui suscite le mépris public."
+  },
+  {
+    "mot": "Impéritie",
+    "typo": "(n.f.)",
+    "def": "Manque d'aptitude, d'habileté ou de compétence dans l'exercice d'une fonction."
+  },
+  {
+    "mot": "Imperturbable",
+    "typo": "(adj.)",
+    "def": "Que rien ne peut troubler, émouvoir ou détourner de son calme."
+  },
+  {
+    "mot": "Impromptu",
+    "typo": "(adj.)",
+    "def": "Qui se fait sur-le-champ, sans préparation et de manière inattendue."
+  },
+  {
+    "mot": "Inanité",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui est vain, vide de sens et totalement inutile."
+  },
+  {
+    "mot": "Incandescent",
+    "typo": "(adj.)",
+    "def": "Porté à une très haute température jusqu'à devenir lumineux ; brûlant de passion."
+  },
+  {
+    "mot": "Incurie",
+    "typo": "(n.f.)",
+    "def": "Manque total de soin, de vigilance et de souci dans la gestion des affaires."
+  },
+  {
+    "mot": "Indolence",
+    "typo": "(n.f.)",
+    "def": "Nonchalance, paresse douce et manque d'énergie pour agir."
+  },
+  {
+    "mot": "Inéluctable",
+    "typo": "(adj.)",
+    "def": "Contre quoi on ne peut lutter, qui doit arriver fatalement."
+  },
+  {
+    "mot": "Ingénu",
+    "typo": "(adj.)",
+    "def": "Qui fait preuve d'une naïveté franche, simple et naturelle."
+  },
+  {
+    "mot": "Iniquité",
+    "typo": "(n.f.)",
+    "def": "Injustice flagrante et révoltante, manque total d'équité."
+  },
+  {
+    "mot": "Jeter l'opprobre",
+    "typo": "(loc. verb.)",
+    "def": "Couvrir quelqu'un de honte, de déshonneur et de mépris public."
+  },
+  {
+    "mot": "À corps perdu",
+    "typo": "(loc. adv.)",
+    "def": "Avec fougue, sans retenue ni prudence, en s'engageant totalement."
+  },
+  {
+    "mot": "Faire amende honorable",
+    "typo": "(loc. verb.)",
+    "def": "Reconnaître publiquement ses torts et demander pardon avec humilité."
+  },
+  {
+    "mot": "En pure perte",
+    "typo": "(loc. adv.)",
+    "def": "Sans aucun résultat, inutilement et en vain."
+  },
+  {
+    "mot": "Mettre sous le boisseau",
+    "typo": "(loc. verb.)",
+    "def": "Cacher volontairement une vérité, un talent ou une information."
+  },
+  {
+    "mot": "Porter aux nues",
+    "typo": "(loc. verb.)",
+    "def": "Faire l'éloge excessif de quelqu'un, le louer avec enthousiasme."
+  },
+  {
+    "mot": "Rester coi",
+    "typo": "(loc. verb.)",
+    "def": "Demeurer silencieux, interdit et sans rien dire par surprise ou gêne."
+  },
+  {
+    "mot": "Savoir gré",
+    "typo": "(loc. verb.)",
+    "def": "Être reconnaissant envers quelqu'un pour un service rendu ou une attention."
+  },
+  {
+    "mot": "Tomber de Charybde en Scylla",
+    "typo": "(loc. verb.)",
+    "def": "Échapper à un danger pour tomber aussitôt dans un pire encore."
+  },
+  {
+    "mot": "Vivre d'amour et d'eau fraîche",
+    "typo": "(loc. verb.)",
+    "def": "Se contenter de sentiments et de très peu de biens matériels pour vivre."
+  },
+  {
+    "mot": "Avoir voix au chapitre",
+    "typo": "(loc. verb.)",
+    "def": "Avoir le droit de donner son avis et d'influencer une décision."
+  },
+  {
+    "mot": "Insidieux",
+    "typo": "(adj.)",
+    "def": "Qui cache un piège, qui agit lentement et de façon dissimulée pour nuire."
+  },
+  {
+    "mot": "Intempestif",
+    "typo": "(adj.)",
+    "def": "Qui survient à contretemps, au mauvais moment et de manière gênante."
+  },
+  {
+    "mot": "Intrinsèque",
+    "typo": "(adj.)",
+    "def": "Qui est inhérent à l'être ou à la chose elle-même, qui lui appartient en propre."
+  },
+  {
+    "mot": "Invective",
+    "typo": "(n.f.)",
+    "def": "Parole violente et injurieuse prononcée contre quelqu'un pour l'attaquer."
+  },
+  {
+    "mot": "Irascible",
+    "typo": "(adj.)",
+    "def": "Qui s'emporte facilement, qui est d'un tempérament prompt à la colère."
+  },
+  {
+    "mot": "Laconique",
+    "typo": "(adj.)",
+    "def": "Qui s'exprime en très peu de mots, de façon brève, sèche et concise."
+  },
+  {
+    "mot": "Langueur",
+    "typo": "(n.f.)",
+    "def": "État d'abattement doux, de mélancolie rêveuse et de manque d'énergie."
+  },
+  {
+    "mot": "Lascif",
+    "typo": "(adj.)",
+    "def": "Qui exprime une sensualité libre, voluptueuse et suggestive."
+  },
+  {
+    "mot": "Lénifiant",
+    "typo": "(adj.)",
+    "def": "Qui calme la douleur ; qui est fade, ennuyeux et endort l'esprit critique."
+  },
+  {
+    "mot": "Léthargie",
+    "typo": "(n.f.)",
+    "def": "Sommeil profond et prolongé ; état d'inertie et d'engourdissement total."
+  },
+  {
+    "mot": "Licencieux",
+    "typo": "(adj.)",
+    "def": "Qui dépasse les bornes de la pudeur et des conventions morales établies."
+  },
+  {
+    "mot": "Limpide",
+    "typo": "(adj.)",
+    "def": "Clair, pur et transparent ; parfaitement compréhensible et sans ambiguïté."
+  },
+  {
+    "mot": "Logorrhée",
+    "typo": "(n.f.)",
+    "def": "Flux de paroles abondant, rapide et incontrôlable, bavardage excessif."
+  },
+  {
+    "mot": "Longanimité",
+    "typo": "(n.f.)",
+    "def": "Patience indulgente et maîtrise de soi face aux offenses ou aux difficultés."
+  },
+  {
+    "mot": "Lubie",
+    "typo": "(n.f.)",
+    "def": "Envie soudaine, capricieuse, bizarre et souvent passagère."
+  },
+  {
+    "mot": "Lugubre",
+    "typo": "(adj.)",
+    "def": "Qui évoque le deuil, la mort ou la tristesse profonde ; sinistre et sombre."
+  },
+  {
+    "mot": "Madrigal",
+    "typo": "(n.m.)",
+    "def": "Court poème galant exprimant une pensée délicate et amoureuse."
+  },
+  {
+    "mot": "Magistral",
+    "typo": "(adj.)",
+    "def": "Qui témoigne d'une maîtrise exceptionnelle, remarquable et digne d'un maître."
+  },
+  {
+    "mot": "Malversation",
+    "typo": "(n.f.)",
+    "def": "Faute grave et frauduleuse commise dans la gestion de fonds ou d'une fonction."
+  },
+  {
+    "mot": "Mansuétude",
+    "typo": "(n.f.)",
+    "def": "Douceur d'âme qui porte à pardonner facilement les fautes d'autrui."
+  },
+  {
+    "mot": "Marasme",
+    "typo": "(n.m.)",
+    "def": "État de stagnation profonde, d'inertie économique ou d'abattement moral."
+  },
+  {
+    "mot": "Méandre",
+    "typo": "(n.m.)",
+    "def": "Sinuosité d'un cours d'eau ; détour complexe d'un raisonnement ou d'un récit."
+  },
+  {
+    "mot": "Misanthrope",
+    "typo": "(n.m.)",
+    "def": "Personne qui éprouve de l'aversion pour le genre humain et fuit la société."
+  },
+  {
+    "mot": "Modicité",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui est faible, peu élevé ou très raisonnable (prix, somme)."
+  },
+  {
+    "mot": "Moribond",
+    "typo": "(adj.)",
+    "def": "Qui est sur le point de mourir, qui décline et touche à sa fin."
+  },
+  {
+    "mot": "Mutisme",
+    "typo": "(n.m.)",
+    "def": "Silence obstiné et volontaire d'une personne qui refuse de parler."
+  },
+  {
+    "mot": "Nébuleux",
+    "typo": "(adj.)",
+    "def": "Couvert de nuages ; obscur, confus et difficile à saisir par l'esprit."
+  },
+  {
+    "mot": "Nefaste",
+    "typo": "(adj.)",
+    "def": "Qui porte malheur, qui a des conséquences nuisibles et funestes."
+  },
+  {
+    "mot": "Nihilisme",
+    "typo": "(n.m.)",
+    "def": "Doctrine qui nie toute valeur absolue, tout sens à l'existence et toute morale."
+  },
+  {
+    "mot": "Nonchalance",
+    "typo": "(n.f.)",
+    "def": "Manque d'empressement, laisser-aller élégant ou indolence naturelle."
+  },
+  {
+    "mot": "Nostalgie",
+    "typo": "(n.f.)",
+    "def": "Regret mélancolique d'une époque révolue ou d'un lieu que l'on a quitté."
+  },
+  {
+    "mot": "Obérer",
+    "typo": "(v.)",
+    "def": "Accabler de dettes ou de charges lourdes qui compromettent l'avenir."
+  },
+  {
+    "mot": "Obfusquer",
+    "typo": "(v.)",
+    "def": "Troubler la vue ou l'esprit, empêcher de voir clair ou de comprendre."
+  },
+  {
+    "mot": "Oblique",
+    "typo": "(adj.)",
+    "def": "Qui est incliné ; qui agit de manière indirecte, détournée et peu franche."
+  },
+  {
+    "mot": "Obséquieux",
+    "typo": "(adj.)",
+    "def": "Qui exagère les marques de politesse et de respect par flatterie ou servilité."
+  },
+  {
+    "mot": "Occulter",
+    "typo": "(v.)",
+    "def": "Cacher, dissimuler volontairement une vérité ou empêcher de voir."
+  },
+  {
+    "mot": "Odieux",
+    "typo": "(adj.)",
+    "def": "Qui inspire une profonde aversion, de l'indignation et du dégoût."
+  },
+  {
+    "mot": "Oisiveté",
+    "typo": "(n.f.)",
+    "def": "État d'une personne qui n'a rien à faire et passe son temps sans activité."
+  },
+  {
+    "mot": "Oligarchie",
+    "typo": "(n.f.)",
+    "def": "Régime politique où le pouvoir est détenu par un petit groupe privilégié."
+  },
+  {
+    "mot": "Omnipotent",
+    "typo": "(adj.)",
+    "def": "Qui dispose d'un pouvoir absolu et illimité sur toutes choses."
+  },
+  {
+    "mot": "Onirique",
+    "typo": "(adj.)",
+    "def": "Qui appartient au monde du rêve, qui en évoque l'atmosphère étrange et poétique."
+  },
+  {
+    "mot": "Opiniâtre",
+    "typo": "(adj.)",
+    "def": "Qui s'attache avec ténacité et obstination à ses idées ou à ses projets."
+  },
+  {
+    "mot": "Opulence",
+    "typo": "(n.f.)",
+    "def": "Grande richesse, abondance de biens et luxe ostentatoire."
+  },
+  {
+    "mot": "Ostentatoire",
+    "typo": "(adj.)",
+    "def": "Qui cherche à se faire remarquer, à étaler ses richesses ou ses qualités."
+  },
+  {
+    "mot": "Ostracisme",
+    "typo": "(n.m.)",
+    "def": "Exclusion volontaire et injuste d'une personne hors d'un groupe ou d'une société."
+  },
+  {
+    "mot": "Outrecuidance",
+    "typo": "(n.f.)",
+    "def": "Confiance excessive en soi qui pousse à l'arrogance et à l'insolence."
+  },
+  {
+    "mot": "Palliatif",
+    "typo": "(n.m.)",
+    "def": "Remède provisoire qui atténue un mal sans en supprimer la cause profonde."
+  },
+  {
+    "mot": "Panacée",
+    "typo": "(n.f.)",
+    "def": "Remède universel censé guérir tous les maux et résoudre tous les problèmes."
+  },
+  {
+    "mot": "Panégyrique",
+    "typo": "(n.m.)",
+    "def": "Discours ou écrit faisant l'éloge solennel et dithyrambique de quelqu'un."
+  },
+  {
+    "mot": "Paradigme",
+    "typo": "(n.m.)",
+    "def": "Modèle de pensée, cadre de référence théorique qui guide une époque."
+  },
+  {
+    "mot": "À bâtons rompus",
+    "typo": "(loc. adv.)",
+    "def": "De manière libre, décousue et sans suivre un ordre précis (conversation)."
+  },
+  {
+    "mot": "Battre la chamade",
+    "typo": "(loc. verb.)",
+    "def": "Battre très fort et très vite (en parlant du cœur sous l'effet de l'émotion)."
+  },
+  {
+    "mot": "C'est le chant du cygne",
+    "typo": "(loc. nom.)",
+    "def": "La dernière œuvre ou le dernier éclat remarquable avant la fin ou le déclin."
+  },
+  {
+    "mot": "Dorer la pilule",
+    "typo": "(loc. verb.)",
+    "def": "Présenter une chose désagréable sous un jour flatteur pour la faire accepter."
+  },
+  {
+    "mot": "Entre chien et loup",
+    "typo": "(loc. adv.)",
+    "def": "Au crépuscule, lorsque la lumière baisse et que l'on distingue mal les formes."
+  },
+  {
+    "mot": "Faire contre mauvaise fortune bon cœur",
+    "typo": "(loc. verb.)",
+    "def": "Supporter l'adversité avec courage, dignité et sans se plaindre."
+  },
+  {
+    "mot": "Jeter de l'huile sur le feu",
+    "typo": "(loc. verb.)",
+    "def": "Envenimer une dispute ou aggraver une situation déjà tendue."
+  },
+  {
+    "mot": "La quadrature du cercle",
+    "typo": "(loc. nom.)",
+    "def": "Un problème réputé insoluble ou une entreprise impossible à réaliser."
+  },
+  {
+    "mot": "Ne pas y aller par quatre chemins",
+    "typo": "(loc. verb.)",
+    "def": "Agir ou parler directement, franchement, sans détours ni ménagements."
+  },
+  {
+    "mot": "Partir en fumée",
+    "typo": "(loc. verb.)",
+    "def": "Disparaître complètement sans laisser de trace, échouer totalement."
+  },
+  {
+    "mot": "Rendre l'âme",
+    "typo": "(loc. verb.)",
+    "def": "Mourir, expirer (expression littéraire)."
+  },
+  {
+    "mot": "Parangon",
+    "typo": "(n.m.)",
+    "def": "Modèle parfait, référence absolue d'une qualité ou d'une vertu."
+  },
+  {
+    "mot": "Parcimonieux",
+    "typo": "(adj.)",
+    "def": "Qui économise à l'extrême, qui distribue ou dépense avec une grande retenue."
+  },
+  {
+    "mot": "Pédant",
+    "typo": "(adj.)",
+    "def": "Qui étale son savoir avec vanité, suffisance et affectation."
+  },
+  {
+    "mot": "Pénurie",
+    "typo": "(n.f.)",
+    "def": "Manque extrême de ce qui est nécessaire, disette ou rareté."
+  },
+  {
+    "mot": "Pérégrination",
+    "typo": "(n.f.)",
+    "def": "Voyage lointain et prolongé, déplacement incessant d'un lieu à un autre."
+  },
+  {
+    "mot": "Perfide",
+    "typo": "(adj.)",
+    "def": "Qui trahit la confiance sous des dehors aimables et bienveillants."
+  },
+  {
+    "mot": "Perspicacité",
+    "typo": "(n.f.)",
+    "def": "Finesse d'esprit permettant de voir et de comprendre ce qui échappe aux autres."
+  },
+  {
+    "mot": "Philanthrope",
+    "typo": "(n.m.)",
+    "def": "Personne qui aime l'humanité et cherche à améliorer le sort d'autrui."
+  },
+  {
+    "mot": "Pléthore",
+    "typo": "(n.f.)",
+    "def": "Surabondance excessive de choses ou de personnes."
+  },
+  {
+    "mot": "Polémique",
+    "typo": "(n.f.)",
+    "def": "Débat vif, critique et agressif portant sur une question d'actualité ou d'opinion."
+  },
+  {
+    "mot": "Pragmatique",
+    "typo": "(adj.)",
+    "def": "Qui privilégie l'action concrète, l'efficacité pratique plutôt que la théorie."
+  },
+  {
+    "mot": "Précarité",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui est fragile, incertain et dépourvu de garantie durable."
+  },
+  {
+    "mot": "Prémices",
+    "typo": "(n.f. pl.)",
+    "def": "Premiers commencements, premières manifestations d'une chose."
+  },
+  {
+    "mot": "Prérogative",
+    "typo": "(n.f.)",
+    "def": "Privilège ou avantage particulier attaché à une fonction ou un statut."
+  },
+  {
+    "mot": "Probité",
+    "typo": "(n.f.)",
+    "def": "Honnêteté scrupuleuse, droiture morale et intégrité absolue."
+  },
+  {
+    "mot": "Prodigalité",
+    "typo": "(n.f.)",
+    "def": "Générosité excessive, tendance à dépenser sans compter."
+  },
+  {
+    "mot": "Prosaïque",
+    "typo": "(adj.)",
+    "def": "Qui manque d'idéal, de poésie ou d'élévation ; banal et terre-à-terre."
+  },
+  {
+    "mot": "Pugnacité",
+    "typo": "(n.f.)",
+    "def": "Combativité, ardeur à défendre ses idées et à lutter sans faiblir."
+  },
+  {
+    "mot": "Quolibet",
+    "typo": "(n.m.)",
+    "def": "Plaisanterie triviale, raillerie ou moquerie de mauvais goût."
+  },
+  {
+    "mot": "Rancœur",
+    "typo": "(n.f.)",
+    "def": "Ressentiment tenace et amer gardé à la suite d'une déception ou d'une offense."
+  },
+  {
+    "mot": "Récalcitrant",
+    "typo": "(adj.)",
+    "def": "Qui résiste avec obstination, qui refuse d'obéir ou de se soumettre."
+  },
+  {
+    "mot": "Rédhibitoire",
+    "typo": "(adj.)",
+    "def": "Qui constitue un obstacle insurmontable, qui entraîne un rejet définitif."
+  },
+  {
+    "mot": "Réminiscence",
+    "typo": "(n.f.)",
+    "def": "Souvenir vague et imprécis qui revient spontanément à la mémoire."
+  },
+  {
+    "mot": "Résilience",
+    "typo": "(n.f.)",
+    "def": "Capacité morale à surmonter un choc traumatique et à se reconstruire."
+  },
+  {
+    "mot": "Réticence",
+    "typo": "(n.f.)",
+    "def": "Hésitation, réserve ou manque d'empressement à faire ou dire quelque chose."
+  },
+  {
+    "mot": "Sagacité",
+    "typo": "(n.f.)",
+    "def": "Pénétration d'esprit, vivacité de jugement et clairvoyance."
+  },
+  {
+    "mot": "Sardonique",
+    "typo": "(adj.)",
+    "def": "Qui exprime une moquerie amère, cynique et méchante."
+  },
+  {
+    "mot": "Scrupule",
+    "typo": "(n.m.)",
+    "def": "Hésitation morale inspirée par la crainte de commettre une faute ou une injustice."
+  },
+  {
+    "mot": "Sédition",
+    "typo": "(n.f.)",
+    "def": "Révolte concertée, soulèvement contre l'autorité établie."
+  },
+  {
+    "mot": "Sérénité",
+    "typo": "(n.f.)",
+    "def": "État de calme profond, de paix intérieure et d'absence de trouble."
+  },
+  {
+    "mot": "Simulacre",
+    "typo": "(n.m.)",
+    "def": "Apparence trompeuse, imitation vaine d'une réalité qui n'existe pas."
+  },
+  {
+    "mot": "Sollicitude",
+    "typo": "(n.f.)",
+    "def": "Attention affectueuse et prévenante portée au bien-être d'autrui."
+  },
+  {
+    "mot": "Sophisme",
+    "typo": "(n.m.)",
+    "def": "Raisonnement qui paraît logique mais qui est volontairement faux pour tromper."
+  },
+  {
+    "mot": "Spécieux",
+    "typo": "(adj.)",
+    "def": "Qui n'a que l'apparence de la vérité et de la justice, séduisant mais trompeur."
+  },
+  {
+    "mot": "Stoïque",
+    "typo": "(adj.)",
+    "def": "Qui supporte la douleur ou l'adversité avec fermeté, courage et impassibilité."
+  },
+  {
+    "mot": "Subjugué",
+    "typo": "(adj.)",
+    "def": "Profondément fasciné, charmé et dominé par une personne ou un spectacle."
+  },
+  {
+    "mot": "Sublimer",
+    "typo": "(v.)",
+    "def": "Élever vers le beau ou l'idéal ; transformer une pulsion en œuvre créatrice."
+  },
+  {
+    "mot": "Subterfuge",
+    "typo": "(n.m.)",
+    "def": "Ruse habile et détournée employée pour se tirer d'embarras ou tromper."
+  },
+  {
+    "mot": "Succinct",
+    "typo": "(adj.)",
+    "def": "Exprimé en peu de mots, bref, concis et allant à l'essentiel."
+  },
+  {
+    "mot": "Superfétatoire",
+    "typo": "(adj.)",
+    "def": "Qui s'ajoute inutilement à ce qui est déjà suffisant, superflu."
+  },
+  {
+    "mot": "Synergie",
+    "typo": "(n.f.)",
+    "def": "Action coordonnée de plusieurs éléments produisant un effet supérieur à leur somme."
+  },
+  {
+    "mot": "Taciturne",
+    "typo": "(adj.)",
+    "def": "Qui parle peu, d'humeur silencieuse, fermée et plutôt sombre."
+  },
+  {
+    "mot": "Tergiverser",
+    "typo": "(v.)",
+    "def": "User de détours et d'hésitations pour éviter de prendre une décision franche."
+  },
+  {
+    "mot": "Timoré",
+    "typo": "(adj.)",
+    "def": "Craintif, excessivement prudent et hésitant par peur des conséquences."
+  },
+  {
+    "mot": "Truisme",
+    "typo": "(n.m.)",
+    "def": "Vérité banale et tellement évidente qu'il est inutile de l'énoncer."
+  },
+  {
+    "mot": "Turpitude",
+    "typo": "(n.f.)",
+    "def": "Action honteuse, bassesse morale inspirée par la cupidité ou la perversité."
+  },
+  {
+    "mot": "Utopie",
+    "typo": "(n.f.)",
+    "def": "Idéal politique ou social séduisant mais jugé irréalisable dans la réalité."
+  },
+  {
+    "mot": "Vacuité",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui est vide, creux et dépourvu de substance ou d'intérêt."
+  },
+  {
+    "mot": "Véniel",
+    "typo": "(adj.)",
+    "def": "Qui est léger, pardonnable et sans grande gravité (faute, erreur)."
+  },
+  {
+    "mot": "Verbiage",
+    "typo": "(n.m.)",
+    "def": "Abondance de paroles creuses qui ne disent rien d'essentiel."
+  },
+  {
+    "mot": "À pas de loup",
+    "typo": "(loc. adv.)",
+    "def": "Doucement, silencieusement et furtivement pour ne pas être entendu."
+  },
+  {
+    "mot": "Avoir le cœur sur la main",
+    "typo": "(loc. verb.)",
+    "def": "Être très généreux, dévoué et toujours prêt à aider autrui."
+  },
+  {
+    "mot": "Briller par son absence",
+    "typo": "(loc. verb.)",
+    "def": "Se faire remarquer précisément parce que l'on n'est pas présent."
+  },
+  {
+    "mot": "Couper les cheveux en quatre",
+    "typo": "(loc. verb.)",
+    "def": "Pousser la subtilité et le souci du détail jusqu'à l'excès."
+  },
+  {
+    "mot": "Être sur la sellette",
+    "typo": "(loc. verb.)",
+    "def": "Être dans une position délicate, soumis à la critique ou à un jugement."
+  },
+  {
+    "mot": "Faire d'une pierre deux coups",
+    "typo": "(loc. verb.)",
+    "def": "Obtenir deux résultats distincts par une seule et même action."
+  },
+  {
+    "mot": "Jeter l'éponge",
+    "typo": "(loc. verb.)",
+    "def": "Abandonner la lutte, renoncer devant une difficulté ou avouer sa défaite."
+  },
+  {
+    "mot": "Le revers de la médaille",
+    "typo": "(loc. nom.)",
+    "def": "L'aspect négatif ou les inconvénients cachés d'une situation avantageuse."
+  },
+  {
+    "mot": "Mettre de l'eau dans son vin",
+    "typo": "(loc. verb.)",
+    "def": "Modérer ses exigences, se montrer plus conciliant et moins intransigeant."
+  },
+  {
+    "mot": "Passer l'éponge",
+    "typo": "(loc. verb.)",
+    "def": "Pardonner une offense, oublier une faute et ne plus en tenir rigueur."
+  },
+  {
+    "mot": "Tirer des plans sur la comète",
+    "typo": "(loc. verb.)",
+    "def": "Faire des projets chimériques et hasardeux sans base solide."
+  },
+  {
+    "mot": "Vétille",
+    "typo": "(n.f.)",
+    "def": "Chose de peu d'importance, détail insignifiant ou bagatelle."
+  },
+  {
+    "mot": "Vitupérer",
+    "typo": "(v.)",
+    "def": "Blâmer vivement, protester avec indignation et colère contre quelqu'un."
+  },
+  {
+    "mot": "Volubile",
+    "typo": "(adj.)",
+    "def": "Qui parle avec beaucoup d'abondance, de facilité et de rapidité."
+  },
+  {
+    "mot": "Zénith",
+    "typo": "(n.m.)",
+    "def": "Point le plus élevé du ciel ; apogée, sommet d'une carrière ou d'un succès."
+  },
+  {
+    "mot": "Abhorrer",
+    "typo": "(v.)",
+    "def": "Avoir en horreur, détester profondément et éprouver une vive répulsion."
+  },
+  {
+    "mot": "Abject",
+    "typo": "(adj.)",
+    "def": "Qui inspire le dégoût et le mépris par sa bassesse morale."
+  },
+  {
+    "mot": "Abscons",
+    "typo": "(adj.)",
+    "def": "Difficile à comprendre, obscur, abstrait et hermétique."
+  },
+  {
+    "mot": "Acerbe",
+    "typo": "(adj.)",
+    "def": "Qui a un goût âpre ; mordant, dur et blessant (critique, ton)."
+  },
+  {
+    "mot": "Aduler",
+    "typo": "(v.)",
+    "def": "Flatter bassement et admirer avec un enthousiasme excessif et servile."
+  },
+  {
+    "mot": "Affable",
+    "typo": "(adj.)",
+    "def": "Qui accueille avec bienveillance, politesse, douceur et courtoisie."
+  },
+  {
+    "mot": "Affliction",
+    "typo": "(n.f.)",
+    "def": "Douleur morale profonde, tristesse vive causée par un malheur."
+  },
+  {
+    "mot": "Agoraphobie",
+    "typo": "(n.f.)",
+    "def": "Peur intense des espaces découverts, des lieux publics ou de la foule."
+  },
+  {
+    "mot": "Alibi",
+    "typo": "(n.m.)",
+    "def": "Preuve d'absence lors d'un délit ; prétexte invoqué pour se justifier."
+  },
+  {
+    "mot": "Allégorie",
+    "typo": "(n.f.)",
+    "def": "Représentation d'une idée abstraite par une image concrète ou un récit."
+  },
+  {
+    "mot": "Altier",
+    "typo": "(adj.)",
+    "def": "Qui manifeste de la fierté, de la hauteur, parfois teintée d'arrogance."
+  },
+  {
+    "mot": "Ambiguïté",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui peut être interprété de plusieurs manières différentes."
+  },
+  {
+    "mot": "Aménité",
+    "typo": "(n.f.)",
+    "def": "Douceur accompagnée de politesse et de grâce dans le caractère ou les manières."
+  },
+  {
+    "mot": "Anachronisme",
+    "typo": "(n.m.)",
+    "def": "Erreur consistant à situer un fait ou un objet à une époque qui n'est pas la sienne."
+  },
+  {
+    "mot": "Anathème",
+    "typo": "(n.m.)",
+    "def": "Condamnation solennelle et sévère, réprobation publique."
+  },
+  {
+    "mot": "Aplomb",
+    "typo": "(n.m.)",
+    "def": "Assurance, hardiesse et sang-froid dans la manière de parler ou d'agir."
+  },
+  {
+    "mot": "Apogée",
+    "typo": "(n.m.)",
+    "def": "Le plus haut degré de gloire, de puissance ou de développement."
+  },
+  {
+    "mot": "Apostropher",
+    "typo": "(v.)",
+    "def": "Interpeller quelqu'un brusquement, vivement et souvent avec reproche."
+  },
+  {
+    "mot": "Archaïque",
+    "typo": "(adj.)",
+    "def": "Qui appartient à une époque ancienne, qui est dépassé et démodé."
+  },
+  {
+    "mot": "Argutie",
+    "typo": "(n.f.)",
+    "def": "Raisonnement trop subtil, chicane ou détail pointilleux sans grand intérêt."
+  },
+  {
+    "mot": "Ascendant",
+    "typo": "(n.m.)",
+    "def": "Influence morale, autorité ou pouvoir exercé sur quelqu'un."
+  },
+  {
+    "mot": "Assentiment",
+    "typo": "(n.m.)",
+    "def": "Accord volontaire donné à une proposition, approbation."
+  },
+  {
+    "mot": "Astucieux",
+    "typo": "(adj.)",
+    "def": "Qui fait preuve d'adresse, d'ingéniosité et de finesse d'esprit."
+  },
+  {
+    "mot": "Austère",
+    "typo": "(adj.)",
+    "def": "Sévère, rigoureux dans ses mœurs, simple et sans aucun luxe."
+  },
+  {
+    "mot": "Avanie",
+    "typo": "(n.f.)",
+    "def": "Affront public, humiliation ou traitement vexant infligé à quelqu'un."
+  },
+  {
+    "mot": "Avarice",
+    "typo": "(n.f.)",
+    "def": "Attachement excessif à l'argent et refus de dépenser même pour le nécessaire."
+  },
+  {
+    "mot": "Avidité",
+    "typo": "(n.f.)",
+    "def": "Désir ardent et insatiable de posséder ou de consommer."
+  },
+  {
+    "mot": "Badaud",
+    "typo": "(n.m.)",
+    "def": "Promeneur curieux qui s'attarde à regarder tout ce qui se passe dans la rue."
+  },
+  {
+    "mot": "Bafouer",
+    "typo": "(v.)",
+    "def": "Traiter avec un mépris insultant, tourner en dérision ou violer une règle."
+  },
+  {
+    "mot": "Banalité",
+    "typo": "(n.f.)",
+    "def": "Caractère de ce qui est commun, ordinaire et dépourvu d'originalité."
+  },
+  {
+    "mot": "Baroque",
+    "typo": "(adj.)",
+    "def": "Qui surprend par son extravagance, son irrégularité ou sa bizarrerie."
+  },
+  {
+    "mot": "Bénévole",
+    "typo": "(adj.)",
+    "def": "Qui agit par bonne volonté, gratuitement et sans obligation."
+  },
+  {
+    "mot": "Bévue",
+    "typo": "(n.f.)",
+    "def": "Erreur grossière commise par ignorance, étourderie ou maladresse."
+  },
+  {
+    "mot": "Bien-fondé",
+    "typo": "(n.m.)",
+    "def": "Caractère légitime, juste et raisonnable d'une action ou d'une demande."
+  },
+  {
+    "mot": "Billevesée",
+    "typo": "(n.f.)",
+    "def": "Propos frivole, idée creuse, absurdité ou futilité sans valeur."
+  },
+  {
+    "mot": "Bizarre",
+    "typo": "(adj.)",
+    "def": "Qui s'écarte de l'ordre commun, étrange, insolite et surprenant."
+  },
+  {
+    "mot": "Blasé",
+    "typo": "(adj.)",
+    "def": "Qui a perdu le goût des plaisirs par excès de jouissance ou d'habitude."
+  },
+  {
+    "mot": "Bohème",
+    "typo": "(adj.)",
+    "def": "Qui mène une vie libre, insouciante et au jour le jour, souvent artistique."
+  },
+  {
+    "mot": "Bonhomie",
+    "typo": "(n.f.)",
+    "def": "Bonté naturelle unie à la simplicité, la franchise et la jovialité."
+  },
+  {
+    "mot": "Bourru",
+    "typo": "(adj.)",
+    "def": "D'humeur brusque, grognon et peu aimable dans ses manières."
+  },
+  {
+    "mot": "Brouhaha",
+    "typo": "(n.m.)",
+    "def": "Bruit confus de voix, agitation sonore d'une foule ou d'une assemblée."
+  },
+  {
+    "mot": "Bucolique",
+    "typo": "(adj.)",
+    "def": "Qui évoque la vie champêtre, la nature paisible et les bergers."
+  },
+  {
+    "mot": "Cabalistique",
+    "typo": "(adj.)",
+    "def": "Mystérieux, secret et incompréhensible pour les non-initiés."
+  },
+  {
+    "mot": "Caduc",
+    "typo": "(adj.)",
+    "def": "Qui a perdu sa validité, périmé ; affaibli par l'âge ou le temps."
+  },
+  {
+    "mot": "Calamité",
+    "typo": "(n.f.)",
+    "def": "Grand malheur public, catastrophe naturelle ou fléau collectif."
+  },
+  {
+    "mot": "Calomnie",
+    "typo": "(n.f.)",
+    "def": "Accusation mensongère qui attaque la réputation et l'honneur de quelqu'un."
+  },
+  {
+    "mot": "Avoir un fil à la patte",
+    "typo": "(loc. verb.)",
+    "def": "Être entravé dans sa liberté d'action par un engagement ou une contrainte."
+  },
+  {
+    "mot": "Casser du sucre sur le dos",
+    "typo": "(loc. verb.)",
+    "def": "Dire du mal de quelqu'un en son absence, médire."
+  },
+  {
+    "mot": "Donner sa langue au chat",
+    "typo": "(loc. verb.)",
+    "def": "Renoncer à deviner la solution d'une énigme ou d'une question."
+  },
+  {
+    "mot": "Être au pied du mur",
+    "typo": "(loc. verb.)",
+    "def": "Être contraint d'agir ou de décider sans pouvoir reculer ni se dérober."
+  },
+  {
+    "mot": "Faire chou blanc",
+    "typo": "(loc. verb.)",
+    "def": "Échouer complètement dans une entreprise, ne rien obtenir."
+  },
+  {
+    "mot": "Jeter l'argent par les fenêtres",
+    "typo": "(loc. verb.)",
+    "def": "Dépenser son argent de manière inconsidérée et extravagante."
+  },
+  {
+    "mot": "La goutte d'eau qui fait déborder le vase",
+    "typo": "(loc. nom.)",
+    "def": "Le dernier petit incident qui rend une situation insupportable."
+  },
+  {
+    "mot": "Mettre la charrue avant les bœufs",
+    "typo": "(loc. verb.)",
+    "def": "Commencer par ce qui devrait être fait en dernier, agir sans méthode."
+  },
+  {
+    "mot": "Prendre la poudre d'escampette",
+    "typo": "(loc. verb.)",
+    "def": "S'enfuir rapidement et discrètement pour échapper à un danger."
+  },
+  {
+    "mot": "Raconter des salades",
+    "typo": "(loc. verb.)",
+    "def": "Dire des mensonges, inventer des histoires peu crédibles."
+  },
+  {
+    "mot": "Tomber dans les pommes",
+    "typo": "(loc. verb.)",
+    "def": "Perdre connaissance, s'évanouir."
+  },
+  {
+    "mot": "Calligraphie",
+    "typo": "(n.f.)",
+    "def": "Art de bien former les caractères d'écriture manuscrite avec élégance."
+  },
+  {
+    "mot": "Caméléon",
+    "typo": "(n.m.)",
+    "def": "Personne qui change facilement d'opinion ou d'attitude selon les circonstances."
+  },
+  {
+    "mot": "Canular",
+    "typo": "(n.m.)",
+    "def": "Mystification, plaisanterie élaborée destinée à duper quelqu'un."
+  },
+  {
+    "mot": "Caprice",
+    "typo": "(n.m.)",
+    "def": "Envie soudaine, fantasque et irraisonnée, souvent passagère."
+  },
+  {
+    "mot": "Caricature",
+    "typo": "(n.f.)",
+    "def": "Portrait ou description qui exagère certains traits pour produire un effet comique."
+  },
+  {
+    "mot": "Catalyseur",
+    "typo": "(n.m.)",
+    "def": "Élément qui provoque ou accélère une réaction ou un changement par sa présence."
+  },
+  {
+    "mot": "Caustique",
+    "typo": "(adj.)",
+    "def": "Qui attaque et ronge les tissus ; mordant, railleur et ironique (esprit, propos)."
+  },
+  {
+    "mot": "Céleste",
+    "typo": "(adj.)",
+    "def": "Qui appartient au ciel ; d'une pureté, d'une beauté ou d'une douceur divine."
+  },
+  {
+    "mot": "Célérité",
+    "typo": "(n.f.)",
+    "def": "Rapidité, promptitude et vivacité dans l'exécution d'une action."
+  },
+  {
+    "mot": "Cénacle",
+    "typo": "(n.m.)",
+    "def": "Petit groupe fermé d'écrivains, d'artistes ou de penseurs partageant les mêmes idées."
+  },
+  {
+    "mot": "Chimère",
+    "typo": "(n.f.)",
+    "def": "Illusion vaine, rêve irréalisable ou création imaginaire sans fondement."
+  },
+  {
+    "mot": "Clairvoyance",
+    "typo": "(n.f.)",
+    "def": "Finesse et justesse d'esprit permettant de discerner la vérité avec lucidité."
+  },
+  {
+    "mot": "Clandestin",
+    "typo": "(adj.)",
+    "def": "Qui se fait en cachette, secrètement et en dehors des lois établies."
+  },
+  {
+    "mot": "Cocasse",
+    "typo": "(adj.)",
+    "def": "Qui prête à rire par son caractère bizarre, insolite et plaisant."
+  },
+  {
+    "mot": "Coercitif",
+    "typo": "(adj.)",
+    "def": "Qui exerce une contrainte morale ou physique pour obliger à obéir."
+  },
+  {
+    "mot": "Colossal",
+    "typo": "(adj.)",
+    "def": "D'une grandeur, d'une taille ou d'une importance prodigieuse et démesurée."
+  },
+  {
+    "mot": "Compassion",
+    "typo": "(n.f.)",
+    "def": "Sentiment qui porte à partager les souffrances d'autrui et à vouloir les soulager."
+  },
+  {
+    "mot": "Complaisance",
+    "typo": "(n.f.)",
+    "def": "Disposition à s'accommoder aux désirs d'autrui pour lui plaire ; satisfaction de soi."
+  },
+  {
+    "mot": "Complice",
+    "typo": "(adj.)",
+    "def": "Qui participe à la faute d'autrui ; lié par une entente secrète et profonde."
+  },
+  {
+    "mot": "Concision",
+    "typo": "(n.f.)",
+    "def": "Qualité d'un style qui exprime beaucoup d'idées en très peu de mots."
+  },
+  {
+    "mot": "Condescendance",
+    "typo": "(n.f.)",
+    "def": "Bienveillance teintée de supériorité et de mépris envers quelqu'un."
+  },
+  {
+    "mot": "Connivence",
+    "typo": "(n.f.)",
+    "def": "Entente secrète, complicité tacite entre deux ou plusieurs personnes."
+  },
+  {
+    "mot": "Consternation",
+    "typo": "(n.f.)",
+    "def": "Stupeur profonde mêlée d'abattement et de découragement face à un malheur."
+  },
+  {
+    "mot": "Contemplation",
+    "typo": "(n.f.)",
+    "def": "Action d'observer longuement et attentivement avec admiration ou méditation."
+  },
+  {
+    "mot": "Contrit",
+    "typo": "(adj.)",
+    "def": "Qui éprouve un vif regret, du repentir et de la tristesse d'avoir commis une faute."
+  },
+  {
+    "mot": "Convivialité",
+    "typo": "(n.f.)",
+    "def": "Goût des réunions joyeuses et des rapports chaleureux entre les personnes."
+  },
+  {
+    "mot": "Corollaire",
+    "typo": "(n.m.)",
+    "def": "Conséquence directe, logique et immédiate d'une vérité ou d'un fait déjà établi."
+  },
+  {
+    "mot": "Cosmopolite",
+    "typo": "(adj.)",
+    "def": "Qui réunit des personnes ou des influences de tous les pays du monde."
+  },
+  {
+    "mot": "Courtoisie",
+    "typo": "(n.f.)",
+    "def": "Politesse raffinée, élégance des manières et respect attentif envers autrui."
+  },
+  {
+    "mot": "Crédulité",
+    "typo": "(n.f.)",
+    "def": "Facilité excessive à croire tout ce qu'on dit, même sans preuve."
+  },
+  {
+    "mot": "Crescendo",
+    "typo": "(adv.)",
+    "def": "En augmentant progressivement d'intensité, de force ou d'importance."
+  },
+  {
+    "mot": "Cynisme",
+    "typo": "(n.m.)",
+    "def": "Attitude qui consiste à afficher sans pudeur des opinions contraires à la morale."
+  },
+  {
+    "mot": "Désuet",
+    "typo": "(adj.)",
+    "def": "Qui n'est plus à la mode, passé d'usage, vieilli et suranné."
+  },
+  {
+    "mot": "Dévouement",
+    "typo": "(n.m.)",
+    "def": "Disposition à se consacrer entièrement et généreusement à une personne ou une cause."
+  },
+  {
+    "mot": "Discernement",
+    "typo": "(n.m.)",
+    "def": "Faculté de juger sainement et clairement les choses, avec finesse et justesse."
+  },
+  {
+    "mot": "Docile",
+    "typo": "(adj.)",
+    "def": "Qui se laisse conduire et instruire facilement, obéissant et souple."
+  },
+  {
+    "mot": "Draconien",
+    "typo": "(adj.)",
+    "def": "D'une sévérité et d'une rigueur extrêmes, implacable (règlement, mesure)."
+  },
+  {
+    "mot": "Éblouissant",
+    "typo": "(adj.)",
+    "def": "Qui trouble la vue par un vif éclat ; qui suscite une vive admiration."
+  },
+  {
+    "mot": "Éclectique",
+    "typo": "(adj.)",
+    "def": "Qui aime des choses très variées et choisit le meilleur dans chaque domaine."
+  },
+  {
+    "mot": "Effusion",
+    "typo": "(n.f.)",
+    "def": "Manifestation vive, spontanée et chaleureuse de sentiments affectueux."
+  },
+  {
+    "mot": "Égocentrique",
+    "typo": "(adj.)",
+    "def": "Qui ramène tout à soi, qui ne s'intéresse qu'à sa propre personne."
+  },
+  {
+    "mot": "Élégie",
+    "typo": "(n.f.)",
+    "def": "Poème lyrique exprimant une plainte douloureuse ou des sentiments mélancoliques."
+  },
+  {
+    "mot": "Émancipation",
+    "typo": "(n.f.)",
+    "def": "Action de s'affranchir d'une tutelle, d'une contrainte ou d'un préjugé."
+  },
+  {
+    "mot": "Énigmatique",
+    "typo": "(adj.)",
+    "def": "Qui renferme un mystère, difficile à expliquer ou à comprendre."
+  },
+  {
+    "mot": "Enthousiasme",
+    "typo": "(n.m.)",
+    "def": "Émotion vive et joyeuse qui transporte l'esprit et pousse à l'action."
+  },
+  {
+    "mot": "Éphémère",
+    "typo": "(adj.)",
+    "def": "Qui ne dure qu'un jour ou très peu de temps, passager et fragile."
+  },
+  {
+    "mot": "Équivoque",
+    "typo": "(adj.)",
+    "def": "Qui prête à plusieurs interprétations, ambigu et parfois suspect."
+  },
+  {
+    "mot": "Euphorie",
+    "typo": "(n.f.)",
+    "def": "Sentiment intense de bien-être, de joie et d'optimisme."
+  },
+  {
+    "mot": "Exubérant",
+    "typo": "(adj.)",
+    "def": "Qui manifeste une vitalité, une joie ou une abondance débordante."
+  },
+  {
+    "mot": "Faconde",
+    "typo": "(n.f.)",
+    "def": "Abondance de paroles, aisance et vivacité brillante dans la conversation."
+  },
+  {
+    "mot": "Avoir la tête dans les nuages",
+    "typo": "(loc. verb.)",
+    "def": "Être rêveur, distrait et peu attentif à la réalité immédiate."
+  },
+  {
+    "mot": "Chercher midi à quatorze heures",
+    "typo": "(loc. verb.)",
+    "def": "Compliquer inutilement les choses simples, chercher des difficultés où il n'y en a pas."
+  },
+  {
+    "mot": "Dormir sur ses deux oreilles",
+    "typo": "(loc. verb.)",
+    "def": "Dormir profondément et tranquillement, sans aucune inquiétude."
+  },
+  {
+    "mot": "Être dans de beaux draps",
+    "typo": "(loc. verb.)",
+    "def": "Se trouver dans une situation très embarrassante et difficile."
+  },
+  {
+    "mot": "Faire la pluie et le beau temps",
+    "typo": "(loc. verb.)",
+    "def": "Avoir une influence décisive et toute-puissante dans un milieu donné."
+  },
+  {
+    "mot": "Il n'y a pas péril en la demeure",
+    "typo": "(loc. verb.)",
+    "def": "Il n'y a aucune urgence, on peut prendre son temps avant d'agir."
+  },
+  {
+    "mot": "La nuit porte conseil",
+    "typo": "(prov.)",
+    "def": "Il vaut mieux attendre le lendemain après avoir dormi pour prendre une décision."
+  },
+  {
+    "mot": "Mettre les points sur les i",
+    "typo": "(loc. verb.)",
+    "def": "Préciser les choses avec rigueur et fermeté pour dissiper tout malentendu."
+  },
+  {
+    "mot": "Prendre son courage à deux mains",
+    "typo": "(loc. verb.)",
+    "def": "Rassembler toute sa détermination pour affronter une épreuve difficile."
+  },
+  {
+    "mot": "Tourner autour du pot",
+    "typo": "(loc. verb.)",
+    "def": "Hésiter à aborder franchement le sujet principal par embarras ou prudence."
+  }
+]
+

@@ -1,0 +1,141 @@
+import json
+import random
+import requests
+import textwrap
+from datetime import datetime
+from io import BytesIO
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
+
+# 1. Récupérer la date du jour
+maintenant = datetime.now()
+cle_anniv = maintenant.strftime("%m-%d")
+mois_fr = ["", "janvier", "février", "mars", "avril", "mai", "juin", 
+           "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+jour_chiffre = str(maintenant.day)
+exposant_jour = "er" if maintenant.day == 1 else ""
+mois_str = mois_fr[maintenant.month]
+
+# 2. Charger l'anniversaire du jour (s'il existe)
+with open("anniversaires.json", "r", encoding="utf-8") as f:
+    annivs = json.load(f)
+anniversaire = annivs.get(cle_anniv, "")
+
+# 3. Choisir un mot soutenu selon le jour de l'année
+with open("mots.json", "r", encoding="utf-8") as f:
+    liste_mots = json.load(f)
+index_mot = maintenant.timetuple().tm_yday % len(liste_mots)
+mot_du_jour = liste_mots[index_mot]
+
+# 4. Récupérer un fait historique du jour via l'API Wikipédia FR
+fait_historique = ""
+try:
+    url_wiki = f"https://wikipedia.org{maintenant.month}/{maintenant.day}"
+    headers = {"User-Agent": "FondEcranCultureApp/1.0"}
+    rep_wiki = requests.get(url_wiki, headers=headers, timeout=10).json()
+    evenements = [e for e in rep_wiki.get("events", []) if len(e.get("text", "")) < 95]
+    if evenements:
+        choix = random.choice(evenements)
+        fait_historique = f"{choix['year']} — {choix['text']}"
+except Exception:
+    pass
+
+# 5. Télécharger une peinture libre de droit via l'API du Met Museum
+img = None
+try:
+    url_search = "https://metmuseum.org"
+    ids = requests.get(url_search, timeout=10).json().get("objectIDs", [])
+    random.shuffle(ids)
+    for obj_id in ids[:10]:
+        obj = requests.get(f"https://metmuseum.org{obj_id}", timeout=10).json()
+        img_url = obj.get("primaryImage")
+        if img_url:
+            img_data = requests.get(img_url, timeout=15).content
+            img = Image.open(BytesIO(img_data))
+            break
+except Exception:
+    pass
+
+if img is None:
+    img = Image.open("tableau.jpg")
+
+# 6. Mise en page (1080x2340)
+img = ImageOps.exif_transpose(img).convert("RGBA")
+img = ImageOps.fit(img, (1080, 2340), method=Image.Resampling.LANCZOS)
+
+degrade = Image.new("RGBA", img.size, (0, 0, 0, 0))
+draw_deg = ImageDraw.Draw(degrade)
+for y in range(1100, 2340):
+    alpha = int(210 * ((y - 1100) / (2340 - 1100)) ** 1.3)
+    draw_deg.line([(0, y), (1080, y)], fill=(0, 0, 0, alpha))
+img = Image.alpha_composite(img, degrade)
+
+# Polices
+police_mot = ImageFont.truetype("police_gras.ttf", 82)
+police_typo = ImageFont.truetype("police_italique.ttf", 44)
+police_def = ImageFont.truetype("police_normale.ttf", 40)
+police_jour = ImageFont.truetype("police_italique.ttf", 48)      # Chiffre du jour plus grand
+police_exposant = ImageFont.truetype("police_italique.ttf", 22)  # "er" fin et discret
+police_mois = ImageFont.truetype("police_italique.ttf", 28)      # Mois sobre
+police_info = ImageFont.truetype("police_normale.ttf", 30)
+
+def dessiner_mot_ombre(base_img, position, texte, font):
+    calque_ombre = Image.new("RGBA", base_img.size, (0, 0, 0, 0))
+    draw_ombre = ImageDraw.Draw(calque_ombre)
+    draw_ombre.text((position[0] + 4, position[1] + 4), texte, font=font, fill=(0, 0, 0, 170), anchor="ls")
+    calque_ombre = calque_ombre.filter(ImageFilter.GaussianBlur(radius=4))
+    resultat = Image.alpha_composite(base_img, calque_ombre)
+    draw_net = ImageDraw.Draw(resultat)
+    draw_net.text(position, texte, font=font, fill=(255, 255, 255, 255), anchor="ls")
+    return resultat
+
+marge_gauche = 90
+y_mot = 1520
+
+# Mot + typologie
+img = dessiner_mot_ombre(img, (marge_gauche, y_mot), mot_du_jour["mot"], police_mot)
+draw = ImageDraw.Draw(img)
+
+largeur_mot = draw.textlength(mot_du_jour["mot"], font=police_mot)
+draw.text((marge_gauche + largeur_mot + 22, y_mot), mot_du_jour["typo"], font=police_typo, fill=(200, 200, 200, 220), anchor="ls")
+
+# Définition
+lignes_def = textwrap.wrap(mot_du_jour["def"], width=40)
+y_texte = y_mot + 55
+for ligne in lignes_def:
+    draw.text((marge_gauche, y_texte), ligne, font=police_def, fill=(235, 235, 235, 245))
+    y_texte += 52
+
+# Trait de séparation discret
+y_trait = y_texte + 35
+draw.line([(marge_gauche, y_trait), (marge_gauche + 220, y_trait)], fill=(255, 255, 255, 110), width=2)
+
+# Sous le trait : 1. Le chiffre du jour (48px), son exposant éventuel ("er") et le mois (28px)
+y_date = y_trait + 62
+x_curseur = marge_gauche
+
+draw.text((x_curseur, y_date), jour_chiffre, font=police_jour, fill=(225, 225, 225, 240), anchor="ls")
+x_curseur += draw.textlength(jour_chiffre, font=police_jour)
+
+if exposant_jour:
+    # Remonte le "er" de 18px pour le placer en exposant (ou mets y_date pour un indice en bas)
+    draw.text((x_curseur + 2, y_date - 18), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
+    x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 4
+
+draw.text((x_curseur + 10, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
+
+# 2. Le fait historique (s'il a été trouvé)
+y_info = y_date + 40
+if fait_historique:
+    lignes_fait = textwrap.wrap(fait_historique, width=52)
+    for ligne in lignes_fait:
+        draw.text((marge_gauche, y_info), ligne, font=police_info, fill=(210, 210, 210, 235))
+        y_info += 38
+    y_info += 8
+
+# 3. L'anniversaire (uniquement s'il existe dans le fichier JSON)
+if anniversaire:
+    draw.text((marge_gauche, y_info), f"•  Anniversaire : {anniversaire}", font=police_info, fill=(235, 235, 235, 245))
+
+img.convert("RGB").save("fond_du_jour.jpg", quality=95)
+print("Fond d'écran quotidien généré avec succès !")
