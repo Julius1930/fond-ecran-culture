@@ -66,7 +66,6 @@ try:
     random.shuffle(oeuvres)
     
     for oeuvre in oeuvres:
-        # Privilégie la version haute résolution ('print') puis 'web' en secours
         img_url = oeuvre.get("images", {}).get("print", {}).get("url") or oeuvre.get("images", {}).get("web", {}).get("url")
         if img_url:
             res_img = requests.get(img_url, headers=headers, timeout=20)
@@ -82,85 +81,85 @@ if img is None:
     print("ATTENTION : Bascule sur tableau.jpg local")
     img = Image.open("tableau.jpg")
 
-# 6. Mise en page Très Haute Définition (1440 x 3120)
-LARGEUR, HAUTEUR = 1440, 3120
+# 6. Mise en page au pixel près pour ton écran FHD+ (1080 x 2340)
+LARGEUR, HAUTEUR = 1080, 2340
 img = ImageOps.exif_transpose(img).convert("RGBA")
 img = ImageOps.fit(img, (LARGEUR, HAUTEUR), method=Image.Resampling.LANCZOS)
 
 degrade = Image.new("RGBA", img.size, (0, 0, 0, 0))
 draw_deg = ImageDraw.Draw(degrade)
-debut_deg = 1460
+debut_deg = 1100
 for y in range(debut_deg, HAUTEUR):
     alpha = int(210 * ((y - debut_deg) / (HAUTEUR - debut_deg)) ** 1.3)
     draw_deg.line([(0, y), (LARGEUR, y)], fill=(0, 0, 0, alpha))
 img = Image.alpha_composite(img, degrade)
 
-# Polices proportionnelles à la résolution 1440x3120
-police_mot = ImageFont.truetype("police_gras.ttf", 110)
-police_typo = ImageFont.truetype("police_italique.ttf", 58)
-police_def = ImageFont.truetype("police_normale.ttf", 54)
-police_jour = ImageFont.truetype("police_italique.ttf", 64)
-police_exposant = ImageFont.truetype("police_italique.ttf", 30)
-police_mois = ImageFont.truetype("police_italique.ttf", 38)
-police_info = ImageFont.truetype("police_normale.ttf", 40)
+# Polices calibrées au pixel près sur 1080x2340
+police_mot = ImageFont.truetype("police_gras.ttf", 82)
+police_typo = ImageFont.truetype("police_italique.ttf", 44)
+police_def = ImageFont.truetype("police_normale.ttf", 40)
+police_jour = ImageFont.truetype("police_italique.ttf", 48)
+police_exposant = ImageFont.truetype("police_italique.ttf", 22)
+police_mois = ImageFont.truetype("police_italique.ttf", 28)
+police_info = ImageFont.truetype("police_normale.ttf", 30)
 
 def dessiner_mot_ombre(base_img, position, texte, font):
     calque_ombre = Image.new("RGBA", base_img.size, (0, 0, 0, 0))
     draw_ombre = ImageDraw.Draw(calque_ombre)
-    draw_ombre.text((position[0] + 5, position[1] + 5), texte, font=font, fill=(0, 0, 0, 175), anchor="ls")
-    calque_ombre = calque_ombre.filter(ImageFilter.GaussianBlur(radius=5))
+    draw_ombre.text((position[0] + 4, position[1] + 4), texte, font=font, fill=(0, 0, 0, 175), anchor="ls")
+    calque_ombre = calque_ombre.filter(ImageFilter.GaussianBlur(radius=4))
     resultat = Image.alpha_composite(base_img, calque_ombre)
     draw_net = ImageDraw.Draw(resultat)
     draw_net.text(position, texte, font=font, fill=(255, 255, 255, 255), anchor="ls")
     return resultat
 
-marge_gauche = 120
-y_mot = 2025
+marge_gauche = 90
+y_mot = 1520
 
 # Mot + typologie
 img = dessiner_mot_ombre(img, (marge_gauche, y_mot), mot_du_jour["mot"], police_mot)
 draw = ImageDraw.Draw(img)
 
 largeur_mot = draw.textlength(mot_du_jour["mot"], font=police_mot)
-draw.text((marge_gauche + largeur_mot + 28, y_mot), mot_du_jour["typo"], font=police_typo, fill=(200, 200, 200, 220), anchor="ls")
+draw.text((marge_gauche + largeur_mot + 22, y_mot), mot_du_jour["typo"], font=police_typo, fill=(200, 200, 200, 220), anchor="ls")
 
 # Définition
 lignes_def = textwrap.wrap(mot_du_jour["def"], width=40)
-y_texte = y_mot + 74
+y_texte = y_mot + 55
 for ligne in lignes_def:
     draw.text((marge_gauche, y_texte), ligne, font=police_def, fill=(235, 235, 235, 245))
-    y_texte += 70
+    y_texte += 52
 
 # Trait de séparation discret
-y_trait = y_texte + 46
-draw.line([(marge_gauche, y_trait), (marge_gauche + 290, y_trait)], fill=(255, 255, 255, 110), width=3)
+y_trait = y_texte + 35
+draw.line([(marge_gauche, y_trait), (marge_gauche + 220, y_trait)], fill=(255, 255, 255, 110), width=2)
 
 # Sous le trait : 1. Le chiffre du jour, exposant ("er") et mois
-y_date = y_trait + 82
+y_date = y_trait + 62
 x_curseur = marge_gauche
 
 draw.text((x_curseur, y_date), jour_chiffre, font=police_jour, fill=(225, 225, 225, 240), anchor="ls")
 x_curseur += draw.textlength(jour_chiffre, font=police_jour)
 
 if exposant_jour:
-    draw.text((x_curseur + 3, y_date - 24), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
-    x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 6
+    draw.text((x_curseur + 2, y_date - 18), exposant_jour, font=police_exposant, fill=(210, 210, 210, 225), anchor="ls")
+    x_curseur += draw.textlength(exposant_jour, font=police_exposant) + 4
 
-draw.text((x_curseur + 14, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
+draw.text((x_curseur + 10, y_date), mois_str, font=police_mois, fill=(180, 180, 180, 210), anchor="ls")
 
 # 2. Le fait historique (Wikipédia)
-y_info = y_date + 54
+y_info = y_date + 40
 if fait_historique:
     lignes_fait = textwrap.wrap(fait_historique, width=52)
     for ligne in lignes_fait:
         draw.text((marge_gauche, y_info), ligne, font=police_info, fill=(210, 210, 210, 235))
-        y_info += 50
-    y_info += 10
+        y_info += 38
+    y_info += 8
 
 # 3. L'anniversaire
 if anniversaire:
     draw.text((marge_gauche, y_info), f"•  Anniversaire : {anniversaire}", font=police_info, fill=(235, 235, 235, 245))
 
-# Sauvegarde qualité maximale sans sous-échantillonnage des couleurs (netteté parfaite sur le texte)
+# Sauvegarde au pixel près sans perte de netteté sur les contours
 img.convert("RGB").save("fond_du_jour.jpg", quality=100, subsampling=0)
-print("Fond d'écran HD quotidien généré avec succès !")
+print("Fond d'écran 1080x2340 généré avec succès !")
